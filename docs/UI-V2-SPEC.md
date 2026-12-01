@@ -2,7 +2,7 @@
 
 Status: specification for lead review. No implementation cards start until
 the lead passes this spec and the owner answers section 15.
-Base: `main` @ ae4632f (2026-12-01). Owner decision:
+Base: `main` @ 1e5022a (2026-12-01, after the cage/v15-gate merge). Owner decision:
 docs/DECISIONS-2026-12-01.md item 10. Kanban card: t_baa8b496.
 Vocabulary: every term here carries its GLOSSARY.md meaning (card, runner,
 cage tier, interface, gate, evidence bundle, catalog.jsonl, twin, the two
@@ -55,12 +55,12 @@ These bind the implementation. Each one is testable as written.
 
 ## 3. Pipeline state today, and the prerequisites
 
-Verified against `main` @ ae4632f (2026-12-01; `git log --all` checked):
+Verified against `main` @ 1e5022a (2026-12-01; `git log --all` checked):
 
 | script | on main | note |
 |---|---|---|
 | scripts/bootstrap.sh | yes | one-command install; emits the READY line |
-| scripts/00-newcard.sh | NO | README documents its interface; no branch has the file. Gate 1 (hf download + triple hash) + 1b/1b admission. |
+| scripts/00-newcard.sh | NO | README documents its interface; no branch has the file. Gate 1 (hf download + triple hash) + 1b/1c admission. |
 | scripts/02-serve-mac.sh | yes | battery first, then serve |
 | scripts/03-preflight-mac.sh | yes | sets the interface, never silently |
 | scripts/04-mac-probes.sh | yes | seatbelt-v1 battery; 27 probes (measured in the t_ef5ec18e outcome review; stale doc counts are being fixed under t_eff30eef) |
@@ -85,16 +85,16 @@ Catalog today: 8 rows; kinds `model` (3), `file-gate` (2), `loader`,
 
 ## 4. Invocation contract
 
-Verified by reading the scripts at ae4632f. The app shells out with these
+Verified by reading the scripts at 1e5022a. The app shells out with these
 exact knobs — it never invents others.
 
 | script | required inputs | outputs the app reads afterwards |
 |---|---|---|
-| 00-newcard.sh `<card> <hf-repo> <file> <commit> [--interface …]` (per README; file pending UI-0) | card token, repo, file, pinned commit | new `model` + `file-gate` catalog rows; gate evidence JSON |
-| 02-serve-mac.sh | env `CARD` (hard requirement in the script); `MODEL_ID` defaults to card | serve log `logs/llama-server-<alias>.log`; battery result line |
+| 00-newcard.sh `<card> <hf-repo> <file> <commit> [--interface …]` (form per PLAN.md "Steps and gates" step 0, PLAN.md:160; the README example shows only the positional form; file pending UI-0) | card token, repo, file, pinned commit | new `model` + `file-gate` catalog rows; gate evidence JSON |
+| 02-serve-mac.sh | env `CARD` (hard requirement in the script); `MODEL_ID` defaults to card; `CAGE_TIER` from the catalog model row `cage_tier` (absent == seatbelt-v1, docs/cage-tier-interface.md §4a; validated by `cage_validate_tier` against the compiled `CAGE_TIERS_ALLOWED` in scripts/cage-mac.sh; a non-default tier also requires its tier-battery row and a `cage_check_pin` match) | serve log `logs/llama-server-<alias>.log`; battery result line |
 | 03-preflight-mac.sh | `CARD` | `logs/03-preflight-*-<CARD>` trio; the interface decision record |
 | 04-mac-probes.sh | run by 02 automatically | battery PASS/FAIL with recorded reason |
-| 05-task-mac.sh | `CARD`, `IFACE` (from the 03 record), `T` (arg1 = taskNN), plus tuple pins `MODEL_ID`, `EFFORT`, `RUN` | committed bundle `results/evidence/<key>/runN/` incl. meta.json (sha pins, run tag, observed_pids) |
+| 05-task-mac.sh | `CARD`, `IFACE` (from the 03 record), `T` (arg1 = taskNN), plus tuple pins `MODEL_ID`, `EFFORT`, `RUN`; `CAGE_TIER` (same catalog read as 02; lands in meta.json `cage` via `EVID_CAGE_TIER`) | committed bundle `results/evidence/<key>/runN/` incl. meta.json (sha pins, run tag, observed_pids, cage tier) |
 | 06-report-mac.sh | `CARD`, `T`; `RUN` for per-run page | `results/spike-<key>.md` (canonical) or the page inside the bundle |
 
 Pins the app must not pick silently:
@@ -115,8 +115,10 @@ public REST API is enough.
 
 - Search: `GET /api/models?search=<q>&filter=gguf&limit=<n>` → `id`,
   `downloads`, `tags`. Default filter `gguf`: v1 runs only the llama.cpp
-  runner (DECISIONS items 2 and 11); an MLX-card filter arrives with the
-  mlx runner, not before.
+  runner (GLOSSARY "runner"; DECISIONS item 11 — first-run coverage is
+  the GGUF twins; item 2 keeps the mlx runner designed and gated for
+  future cards); an MLX-card filter arrives with the mlx runner, not
+  before.
 - Repo detail: `GET /api/models/<repo>` → `sha` (HEAD commit),
   `cardData.license`, `gated`, `private`, `downloads`.
 - Commit list (for pinning): `GET /api/models/<repo>/commits/<rev>` →
@@ -259,10 +261,10 @@ links files and renders committed content — it types no claim of its own.
     another run's server). The lock is app-internal; the CLI-vs-UI race
     is decision Q7.
 - First launch: the app asks for the repo checkout directory (stored in
-  UserDefaults), then runs the bootstrap checks by re-invoking
-  scripts/bootstrap.sh's own steps? No: it reads the READY contract —
-  venv path exists, loader binary at the pinned path, and offers to run
-  `scripts/bootstrap.sh` when missing (same script; no second installer).
+  UserDefaults), then checks the environment against the bootstrap READY
+  contract — venv path exists, loader binary at the pinned path — and
+  offers to run `scripts/bootstrap.sh` when a part is missing (same
+  script; no second installer).
 - The app itself is not sandboxed (App Sandbox off): it must exec
   `sandbox-exec` and reach `~/.local/share/minimal-model-eval-mac/`.
   Distribution is outside the App Store for the same reason (decision
