@@ -145,6 +145,7 @@ case "$SUBCMD" in
     jq -nc --arg key "$key" --argjson run "$run" --arg task "$task" --arg card "$card" \
        --arg iface "$iface" --arg model "$model" --arg tag "$tag" \
        --arg canary "${EVID_CANARY:-}" \
+       --arg effort "${EVID_EFFORT:-}" \
        --argjson pgid "${EVID_CAGE_PGID:-0}" \
        --arg pids "${EVID_OBSERVED_PIDS:-}" \
        --argjson wlines "$wl" --argjson wdenies "$wdenies" \
@@ -154,6 +155,7 @@ case "$SUBCMD" in
        --arg end "$(date -u +%FT%TZ)" \
        '{key:$key,run:$run,task:$task,card:$card,iface:$iface,model_id:$model,run_tag:$tag,
          env_canary:(if $canary == "" then null else $canary end),
+         effort:(if $effort == "" then null else $effort end),
          cage:"seatbelt-v1",cage_pgid:$pgid,
          observed_pids:($pids | split(" ") | map(select(. != "") | tonumber)),
          window_lines:$wlines,window_deny_lines:$wdenies,
