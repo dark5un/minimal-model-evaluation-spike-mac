@@ -26,3 +26,12 @@
 9. Vocabulary + plain English: GLOSSARY.md binds the repo (port from the
    Linux spike, extend with runner and cage-tier terms); all docs and
    replies in plain English.
+10. v2 scope (owner, 2026-12-01, added mid-session): a native macOS
+    SwiftUI interface. It browses and downloads models from Hugging Face
+    and starts evaluations, one model at a time or as a batch. It is a
+    front end over the same scripted pipeline and gates: the UI adds no
+    second measurement path, no bypass of the file gates or the cage
+    battery, and keeps the hf-download + hash-pin + catalog rules.
+    Built with the modern-apple-development skill (Swift/SwiftUI,
+    Apple-native APIs first). v1 stays CLI-only; the UI is specified and
+    built after the first runs pass the lead outcome review.
