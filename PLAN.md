@@ -20,7 +20,7 @@ decisions: docs/DECISIONS-2026-12-01.md.
 | harness | mini-swe-agent **2.4.6** (PyPI, requires-python >=3.10), host venv via uv | PyPI JSON API 2026-12-01 (https://pypi.org/pypi/mini-swe-agent/json) |
 | python | 3.12 via uv (uv 0.13.7 on host; investigation env used 3.12.16) | local `uv --version` |
 | weights fetch | `hf download` from a venv pinned to huggingface_hub **2.5.0** | PyPI JSON API 2026-12-01. A host `hf` 2.4.0 exists (Homebrew); the venv pin is the deterministic path. Raw curl for weights is banned (DECISIONS item 7) |
-| cage | `/usr/bin/sandbox-exec`, profile `cage/cage.sb`, tier **seatbelt-v1** — root-independent fix on branch `cage/seatbelt-battery` (22d4902); merge to main awaits lead review + operator GO | present (measured). Battery history: first PASS 2026-12-01 (51f6b94) held only under a `/private/tmp` root — 14 false failures under a `/var/folders` session TMPDIR (harness breakage, not bypasses); 22d4902 re-passed under BOTH roots. Details in the Gate 04-mac section and docs/investigations/cage-battery-run-2026-12-01.md |
+| cage | `/usr/bin/sandbox-exec`, profile `cage/cage.sb`, tier **seatbelt-v1** — root-independent fix on branch `cage/seatbelt-battery` (22d4902); merge to main awaits lead review + operator GO | present (measured). Battery history: first PASS 2026-12-01 (51f6b94) held only under a `/private/tmp` root — 14 false failures under a `/var/folders` session TMPDIR (harness breakage, not bypasses); 22d4902 re-passed under BOTH roots. Details in the Gate 04-mac section and docs/investigations/cage-battery-run-2026-12-01.md. From v1.5 the tier is a per-card selectable option — see "Cage tier selection (v1.5)" below and docs/cage-tier-interface.md |
 | egress + receipts | kernel sandbox allowlist `(remote ip "localhost:8080")`; deny receipts = unified-log stream (scripts/evidence-mac.sh) | measured rows C02/I01/I02/E01–E04 in the battery doc |
 | MLX stack (pin for FUTURE native-MLX cards; no MLX card runs in v1 — decision 11) | mlx-lm **0.32.2** (= latest on PyPI 2026-12-01), mlx **0.32.5**, transformers 5.25.0, safetensors 0.8.0 | PyPI JSON API 2026-12-01; source read at these versions (docs/investigations/mlx-attack-surface.md) |
 | report | jq 1.7.1 (host); PDF = headless Google Chrome `--print-to-pdf` (present in /Applications on this host, measured; same chain as Linux 07: markdown -> HTML -> headless chromium) | local `jq --version`, app listing |
@@ -76,6 +76,40 @@ previously failing config independently, also exit 0). The rule this
 records: a single-root PASS is NOT enough — the battery must pass under
 any legal TMPDIR. The profile itself is no longer pending-fix; what is
 still open is the branch merge to main (lead review + operator GO).
+
+## Cage tier selection (v1.5)
+
+DECISIONS item 12: the cage tier is a per-card, operator-selectable
+option recorded on the card identity tuple (GLOSSARY: "cage tier").
+`seatbelt-v1` stays the default tier for every card, exactly as
+decided in item 1. The picked stronger tier for v1.5 is Apple
+Container (`apple-container-v1` — the apple/container tool on
+Virtualization.framework, a Linux VM, not a process sandbox). The
+pick is conditional on the mac-cage-v15-1 research measuring that
+Apple Container can read the pinned weights file across the VM
+boundary and serve with acceptable overhead. If that research
+disqualifies it with evidence, the fallback is delegated (operator
+note, amended 2026-12-01): the agent picks the best alternative from
+the research table under the owner criteria — bounded resource cost,
+Apple-native / no third-party hacks, mainstream and easy to install
+for other repo users — and the operator keeps veto on the card
+thread.
+
+Interface: env knob `CAGE_TIER` (default `seatbelt-v1`), catalog
+`cage_tier` field per model row, a `cage-tier-battery` catalog PASS
+record per non-default tier tied to the live OS build, a 4-step
+pre-serve gate in 02-serve-mac.sh, and per-run tier recorded in each
+evidence meta.json. Full spec, refusal table and examples:
+docs/cage-tier-interface.md. Status: specification only — no script
+enforces it yet; the v1.5 implementation tickets follow.
+
+The hard rule, verbatim, extended from DECISIONS item 1 to every
+tier: never serve a model behind an unvalidated cage. Concretely:
+every non-default tier must have its own gate 04 battery PASS on
+record (OS-build tied) and re-run clean before the serve session
+before any model serves under that tier; a card pinned to one tier
+cannot be served under another — that is a different card and needs
+its own card creation.
 
 ## Runner rules (binding for scripts 02/05; each one measured)
 
@@ -230,6 +264,21 @@ views of the same decisions.
   confirmation): do NOT convert Caveling-2-Mini to MLX; v1 runs = GGUF
   twins only; gate 1c kept for future native-MLX cards; blocker stated
   as a known gap, not an open item.
+- 2026-12-01 (12, fallback amended same day): v1.5 stronger cage tier
+  = Apple Container (`apple-container-v1`), conditional on the cage
+  research measurements; `seatbelt-v1` stays the default for every
+  card; the tier is recorded per card (catalog `cage_tier` + card
+  identity tuple) and per run (`meta.json`); each non-default tier
+  needs its own gate 04 battery PASS record before any model serves
+  under it; the hard rule extends to every tier: never serve a model
+  behind an unvalidated cage. Fallback (operator delegation note,
+  same day): if the research disqualifies Apple Container with
+  evidence, the agent picks the best alternative from the research
+  table under the owner criteria (bounded resource cost, Apple-native
+  / no third-party hacks, mainstream and easy to install for other
+  repo users); the operator keeps veto on the card thread. Interface
+  spec: docs/cage-tier-interface.md; plan view above ("Cage tier
+  selection (v1.5)").
 - 2026-12-01 (this plan): NO pf backstop in v1. Reason: pf rules
   require root and break the no-sudo install requirement (DECISIONS
   7). Mitigations instead: full battery re-run before every serve

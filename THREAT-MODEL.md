@@ -3,8 +3,10 @@
 This doc ports the Linux spike's THREAT-MODEL.md (read-only reference:
 github.com/dark5un/minimal-model-evaluation-spike/THREAT-MODEL.md) and
 adds the macOS deltas: the MLX/model-dir classes measured in
-docs/investigations/mlx-attack-surface.md, and the honest cage-tier
-difference between Seatbelt and the Linux container network.
+docs/investigations/mlx-attack-surface.md, the honest cage-tier
+difference between Seatbelt and the Linux container network, and the
+v1.5 per-card selectable cage tier (DECISIONS item 12; interface in
+docs/cage-tier-interface.md).
 
 ## The goal, in one paragraph
 
@@ -147,6 +149,27 @@ mlx-lm 0.32.2 / mlx 0.32.5 unless marked):
   HOST network stack. One layer. The network allowlist is enforced
   inside the per-process sandbox; the receipt is the unified-log deny
   stream, not a proxy log.
+- Selectable tiers (v1.5, DECISIONS item 12): the cage tier is a
+  per-card option on the card identity tuple, selected by `CAGE_TIER`
+  and recorded per run in each evidence meta.json. `seatbelt-v1`
+  stays the default for every card and is the only tier with a
+  measured PASS in this repo. The picked stronger tier
+  (`apple-container-v1` — Apple Container on Virtualization.framework,
+  a Linux VM) is provisional: pending research measurements (weights
+  access across the VM boundary, serving overhead) and its own gate
+  04 battery PASS record, tied to the live OS build. Every non-default
+  tier's battery re-runs before the serve session, like seatbelt-v1's.
+  The hard rule, verbatim, extended to every tier: never serve a model
+  behind an unvalidated cage. A tier mismatch or a missing PASS record
+  refuses the serve fail-closed (refusal table:
+  docs/cage-tier-interface.md).
+- A VM-based tier is a different boundary, not a stronger label. The
+  deny receipts, pid-tree attribution and rendered-profile tripwires
+  described in this doc are seatbelt-v1 mechanisms. What a VM tier's
+  PASS would and would not cover is stated only when that tier's
+  research and battery land; until then any coverage claim for
+  `apple-container-v1` is UNVERIFIED. The tiers are NOT
+  interchangeable labels (GLOSSARY).
 - Weaker or stronger where:
   - Stronger: the kernel denies before any packet forms (EPERM on
     connect, no DNS, no bind — measured E01-E06); inheritance to all

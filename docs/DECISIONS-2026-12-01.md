@@ -71,9 +71,14 @@ unchanged.
     docs/investigations/macos-cage-alternatives-v15.md) measures that
     Apple Container can read the pinned weights file across the VM
     boundary and serve with acceptable overhead. If that research
-    disqualifies Apple Container with evidence, no other tier may be
-    substituted in its place: the counter-evidence table goes back to
-    the operator for a new pick.
+    disqualifies Apple Container with evidence, the fallback is
+    delegated to the agent (operator note via board comment,
+    amended 2026-12-01; this supersedes the original "no
+    substitution — back to the operator for a new pick"): the agent
+    picks the best alternative from the research table under the
+    owner criteria — bounded resource cost, Apple-native / no
+    third-party hacks, mainstream and easy to install for other
+    repo users — and the operator keeps veto on the card thread.
 
     Consequence: the cage tier becomes a selectable runner option
     recorded in the card tuple and catalog.jsonl. Each non-default

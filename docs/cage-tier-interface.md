@@ -41,9 +41,11 @@ Container can read the pinned weights file across the VM boundary and
 serve with acceptable overhead. Until that measurement exists AND the
 tier's own gate 04 battery has a catalog PASS record (section 4b),
 selecting `apple-container-v1` fails closed: nothing serves, nothing
-downloads, exit 1. If the research disqualifies Apple Container, no
-other tier may be substituted in its place; the counter-evidence table
-goes back to the operator for a new pick.
+downloads, exit 1. If the research disqualifies Apple Container with
+evidence, the fallback is delegated (DECISIONS item 12, amended
+2026-12-01): the agent picks the best alternative from the research
+table under the owner criteria listed below; the operator keeps veto
+on the card thread.
 
 Tier admission criteria for any future tier (operator, 2026-12-01):
 bounded resource cost (no weight double-copy, no oversized fixed VM
