@@ -162,8 +162,9 @@ mlx-lm 0.32.2 / mlx 0.32.5 unless marked):
   04 battery PASS record, tied to the live OS build, is still
   required before any model serves under it. Every non-default
   tier's battery re-runs before the serve session, like seatbelt-v1's.
-  The hard rule, verbatim, extended to every tier: never serve a model
-  behind an unvalidated cage. A tier mismatch or a missing PASS record
+  The hard rule, verbatim, extended to every tier:
+  never serve a model behind an unvalidated cage. A tier mismatch or a
+  missing PASS record
   refuses the serve fail-closed (refusal table:
   docs/cage-tier-interface.md).
 - A VM-based tier is a different boundary, not a stronger label. The

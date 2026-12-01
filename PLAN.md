@@ -287,8 +287,8 @@ views of the same decisions.
   card; the tier is recorded per card (catalog `cage_tier` + card
   identity tuple) and per run (`meta.json`); each non-default tier
   needs its own gate 04 battery PASS record before any model serves
-  under it; the hard rule extends to every tier: never serve a model
-  behind an unvalidated cage. Fallback (operator delegation note,
+  under it; the hard rule extends to every tier:
+  never serve a model behind an unvalidated cage. Fallback (operator delegation note,
   same day): if a selected tier is disqualified with evidence, the
   agent picks the best alternative from the research table under the
   owner criteria (bounded resource cost, Apple-native / no
