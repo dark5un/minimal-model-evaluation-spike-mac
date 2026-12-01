@@ -28,7 +28,9 @@
 #       window file dies (PLAN runner rule 5). A clean run may legitimately
 #       have an EMPTY window — present-but-empty passes.
 #       Env in: EVID_CANARY, EVID_CAGE_PGID, EVID_OBSERVED_PIDS (space-
-#       separated pids of the caged tree sampled during the run).
+#       separated pids of the caged tree sampled during the run),
+#       EVID_CAGE_TIER (the run's cage tier recorded in meta.json; set by
+#       05; default seatbelt-v1 — docs/cage-tier-interface.md section 7).
 #       Hermetic seam: EVID_REPO overrides the repo root (used by 08 part A).
 #
 # Measured on macOS 27.2.1 (build 26B131), why this design:
@@ -148,6 +150,7 @@ case "$SUBCMD" in
        --arg effort "${EVID_EFFORT:-}" \
        --argjson pgid "${EVID_CAGE_PGID:-0}" \
        --arg pids "${EVID_OBSERVED_PIDS:-}" \
+       --arg cage "${EVID_CAGE_TIER:-seatbelt-v1}" \
        --argjson wlines "$wl" --argjson wdenies "$wdenies" \
        --arg rsha "$(sha256_of "$dest/rollout.json")" \
        --arg lsha "$(sha256_of "$dest/run.log")" \
@@ -156,7 +159,7 @@ case "$SUBCMD" in
        '{key:$key,run:$run,task:$task,card:$card,iface:$iface,model_id:$model,run_tag:$tag,
          env_canary:(if $canary == "" then null else $canary end),
          effort:(if $effort == "" then null else $effort end),
-         cage:"seatbelt-v1",cage_pgid:$pgid,
+         cage:$cage,cage_pgid:$pgid,
          observed_pids:($pids | split(" ") | map(select(. != "") | tonumber)),
          window_lines:$wlines,window_deny_lines:$wdenies,
          rollout_sha256:$rsha,run_log_sha256:$lsha,deny_window_sha256:$wsha,
