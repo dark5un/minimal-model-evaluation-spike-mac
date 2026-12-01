@@ -35,3 +35,17 @@
     Built with the modern-apple-development skill (Swift/SwiftUI,
     Apple-native APIs first). v1 stays CLI-only; the UI is specified and
     built after the first runs pass the lead outcome review.
+11. No MLX conversion of the first card (owner, 2026-12-01, delivered
+    mid-board as a direct message): Caveling-2-Mini is NOT converted to
+    MLX. First-run coverage = the GGUF twins (mac-run-1) only; board
+    cards mac-mlx-1 and mac-run-2 archived. The mlx-lm 0.32.2
+    inkling2_loop blocker (measured, docs/investigations/mlx-attack-surface.md
+    §0) is a known gap, not an open item, for v1 runs. The MLX
+    investigation doc and gate 1c (model-dir gate + selftests) stay in
+    v1: they guard any future native-MLX card, not a converted Caveling
+    card. PLAN.md carries the future-card decision tree (probe latest
+    mlx-lm at card creation; if the architecture module is absent the
+    card waits on an upstream release — no vendored model code; if
+    custom model_file code is ever admitted it joins the hash-pinned
+    card tuple and threat-model class 5 becomes applicable for the MLX
+    runner).
