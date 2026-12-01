@@ -21,8 +21,8 @@ Status: method docs (this commit), file gates ported/designed, and cage
 gate 04-mac BUILT AND PASSED (2026-12-01, zero bypasses — qualified:
 the first PASS held only under a `/private/tmp` scratch root; the
 root-independent fix 22d4902 re-passed the battery under both roots on
-branch `cage/seatbelt-battery`, merge to main awaits lead review +
-operator GO). No model runs committed yet. Per DECISIONS item 11
+branch `cage/seatbelt-battery`, merged to main 2026-12-01). No model
+runs committed yet. Per DECISIONS item 11
 (relayed mid-board; provenance pending operator confirmation), v1 runs
 the GGUF twins only; the MLX gate (1c) ships to guard future
 native-MLX cards.
@@ -43,6 +43,23 @@ Prerequisites (all user-level):
 - Nothing else. llama.cpp is NOT taken from Homebrew (its 0.9.0 build
   cannot load this model family — measured); bootstrap downloads the
   hash-pinned release binary instead.
+
+Why the loader pin is a pre-release build (b12833), not a stable tag:
+llama.cpp stable releases ship no binaries — v1.1.0's only release
+asset is a 7-byte marker — so a stable pin would mean compiling
+llama.cpp from source on each OS, and the loader would stop being one
+identical pinned artifact across the Linux/macOS twins. The b128xx
+build tags do ship binaries. We chose b12833 because it is the pinned
+release carrying the ggml NVFP4 (type 40) traits fix: the file gate
+checks every GGUF tensor against a traits table, and that table is
+only trustworthy against a loader whose source asserts the exact
+block shape. The enabling commits (PR #28898, PR #33062) landed in
+the 59 changes after v1.1.0 (verified via the GitHub compare API
+2026-12-01). Note: the first card (Q4_K_M) does not exercise the
+NVFP4 kernels at all; the pin matters for the gate, which must be
+able to validate the sibling Caveling-2-Mini-NVFP4.gguf in the same
+HF repo. Revisit the pin when a stable tag ships binaries; the
+change is one catalog entry.
 
 sudo / admin: the spike itself needs none. `sandbox-exec` is a stock
 user binary; no kernel extensions, no system extensions, no pf firewall
