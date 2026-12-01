@@ -1,7 +1,6 @@
 # Spike report — 2026-12-01 — 'caveling-2-mini-q4_k_m-task02-native run 1'
 
-Cage tier: seatbelt-v1 (sandbox-exec process tree, rendered per run; kernel
-unified-log deny receipts). Loader: llama.cpp b12833 pinned release binary, host
+Cage tier: seatbelt-v1 (sandbox-exec process tree, rendered per run; kernel unified-log deny receipts). Loader: llama.cpp b12833 pinned release binary, host
 process in its own session, bound 127.0.0.1:8080. Harness: mini-swe-agent 2.4.6,
 interface=native. Model served as: caveling-2-mini-q4_k_m.
 Suite: task02 (v1, this repo). Run: 1. Run tag: 96f1d1eb. Env canary: spike-canary-96f1d1eb.
@@ -171,4 +170,4 @@ def add(a, b):
 --- pytest (re-run inside a freshly rendered seatbelt-v1 cage, no network):
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-1 passed, 1 warning in 0.00s
+1 passed, 1 warning in 0.01s

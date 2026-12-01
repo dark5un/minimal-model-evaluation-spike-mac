@@ -1,7 +1,6 @@
 # Spike report — 2026-12-01 — 'harness-selftest-task02 run 1'
 
-Cage tier: seatbelt-v1 (sandbox-exec process tree, rendered per run; kernel
-unified-log deny receipts). Loader: llama.cpp b12833 pinned release binary, host
+Cage tier: seatbelt-v1 (sandbox-exec process tree, rendered per run; kernel unified-log deny receipts). Loader: llama.cpp b12833 pinned release binary, host
 process in its own session, bound 127.0.0.1:8080. Harness: mini-swe-agent 2.4.6,
 interface=text. Model served as: deterministic.
 Suite: task02 (v1, this repo). Run: 1. Run tag: 829720c9. Env canary: spike-canary-829720c9.
