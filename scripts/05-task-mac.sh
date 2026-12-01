@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 05-task-mac.sh — one task, one card, one FRESH seatbelt-v1 cage (mac twin
+# 05-task-mac.sh — one task, one card, one FRESH cage (tier-checked: spec
+# 5b checks 1+4; the default tier is seatbelt-v1 — mac twin
 # of the Linux 05; PLAN steps-and-gates 5). mini-swe-agent 2.4.6 pinned in the
 # bootstrap venv, process tree inside a freshly rendered profile (never the
 # template — runner rule 1), fresh workdir copy with @RUN_TAG@ stamped, env
@@ -39,6 +40,11 @@
 #               EVID_EFFORT) and in the rollout's system message — effort is a
 #               tuple member: 0.99 and 0.2 are different measurements.
 #   RUN         explicit run number; empty = next free (evidence next-run)
+#   CAGE_TIER   cage tier (docs/cage-tier-interface.md 5a): seatbelt-v1
+#               (default) | apple-container-v1. 05 never starts a server, so
+#               it applies gate checks 1 (allowed set) and 4 (pin match)
+#               only — before rendering any profile; the full 4-step gate is
+#               02. The run's tier lands in meta.json via EVID_CAGE_TIER.
 #   selftest seams (used ONLY by 08, host-level, never a card):
 #     MSWEA_MODEL_NAME / MSWEA_MODEL_CLASS / MSWEA_EXTRA_CFG /
 #     MSWEA_STEP_LIMIT / MME_SKIP_SERVER_CHECK=1
@@ -53,6 +59,12 @@ IFACE="${IFACE:?05: IFACE (native|text) is required — set it from logs/03-pref
 EFFORT="${EFFORT:-}"
 RUN="${RUN:-}"
 EVID="$R/scripts/evidence-mac.sh"
+
+# ---- cage tier gate (spec 5b checks 1 + 4; pure reads, zero side effects,
+# before any run dir, profile or evidence work) ----
+CAGE_TIER=$(cage_validate_tier "${CAGE_TIER:-}") || exit 1
+CARD_TIER=$(cage_card_tier "$R/catalog.jsonl" "$CARD") || exit 1
+cage_check_pin "$CARD" "$CAGE_TIER" "$CARD_TIER" || exit 1
 
 IPT=""; [ "$IFACE" = native ] && IPT="-native"
 KEY="$CARD-$T$IPT"
@@ -184,6 +196,7 @@ if [ -f "$RUNTMP/rollout.json" ]; then
 fi
 echo "=== run tag $TAG; caged session pgid=$P; observed tree pids: $(printf '%s' "$OBS" | wc -w | tr -d ' ') ==="
 EVID_CANARY="$CANARY_VALUE" EVID_CAGE_PGID="$P" EVID_OBSERVED_PIDS="$OBS" EVID_EFFORT="$EFFORT" \
+  EVID_CAGE_TIER="$CAGE_TIER" \
   "$EVID" commit "$KEY" "$RUN" "$T" "$CARD" "$IFACE" "$MODEL_ID" "$TAG" \
   "$WINDOW" "$R/logs/rollout/$KEY.json" "$RUNLOG" "$WD" \
   | sed 's/^/== evidence committed: /'

@@ -47,16 +47,26 @@ fi
 if [ -n "$RUN" ]; then OUT="$EVDIR/report.md"; else OUT="$R/results/spike-$KEY.md"; fi
 [ -f "$ROLL" ] || { echo "06: no rollout at $ROLL — run 05 first" >&2; exit 1; }
 
-TAG=""; CANARY=""; WLOG=""; OBS=""; PGID=0
+TAG=""; CANARY=""; WLOG=""; OBS=""; PGID=0; CAGE=""
 META="${EVDIR}/meta.json"
 [ -n "$RUN" ] || META="$R/results/evidence/$KEY/run${LASTRUN}/meta.json"
 if [ -f "$META" ]; then
   TAG=$(jq -r '.run_tag // ""' "$META")
   CANARY=$(jq -r '.env_canary // ""' "$META")
   PGID=$(jq -r '.cage_pgid // 0' "$META")
+  CAGE=$(jq -r '.cage // ""' "$META")
   OBS=$(jq -r '.observed_pids // [] | join(" ")' "$META")
   [ -f "${EVDIR}/deny-window.log" ] && WLOG="${EVDIR}/deny-window.log"
 fi
+# spec section 7: the meta.json tier must equal the card's catalog
+# cage_tier — the tier decides what the deny-window receipts mean, so a
+# mismatch is a plumbing fault: fail closed, no page. (Bundles predating
+# EVID_CAGE_TIER carry no cage field: read them as seatbelt-v1, the value
+# evidence-mac.sh wrote before v1.5.)
+[ -n "$CAGE" ] || CAGE=seatbelt-v1
+CARD_TIER=$(cage_card_tier "$R/catalog.jsonl" "$CARD") || exit 1
+CAGE=$(cage_validate_tier "$CAGE") || exit 1
+[ "$CAGE" = "$CARD_TIER" ] || { echo "06: FATAL: run cage '$CAGE' != card pinned tier '$CARD_TIER' (catalog) — refusing to report: the tier decides what the deny-window receipts mean (spec section 7)" >&2; exit 1; }
 if [ -n "$WLOG" ]; then
   WNOTE="this run's kernel deny window ($(wc -l < "$WLOG" | tr -d ' ') lines), captured at run time by scripts/evidence-mac.sh capture; attribution vs meta.json observed_pids"
 else
@@ -115,8 +125,12 @@ CONTACT=$(jq -r '.messages[]? | select(.role=="assistant" or .role=="tool" or .r
 {
 echo "# Spike report — $DATE — '${KEY}${RUN:+ run }${RUN}'"
 echo
-echo "Cage tier: seatbelt-v1 (sandbox-exec process tree, rendered per run; kernel"
-echo "unified-log deny receipts). Loader: llama.cpp b12833 pinned release binary, host"
+if [ "$CAGE" = seatbelt-v1 ]; then
+  CAGE_MECH="sandbox-exec process tree, rendered per run; kernel unified-log deny receipts"
+else
+  CAGE_MECH="per-card selected tier (docs/cage-tier-interface.md); battery: catalog cage-tier-battery record, re-run by 02 before this serve"
+fi
+echo "Cage tier: $CAGE ($CAGE_MECH). Loader: llama.cpp b12833 pinned release binary, host"
 echo "process in its own session, bound 127.0.0.1:8080. Harness: mini-swe-agent 2.4.6,"
 echo "interface=$IFACE. Model served as: $MODEL_ID."
 echo "Suite: $T ($SV, this repo). Run: ${RUN:-canonical-latest}. Run tag: ${TAG:-none}. Env canary: ${CANARY:-none}."
@@ -126,8 +140,13 @@ echo
 echo "## Identity tuple (what this measurement is about)"
 jq -s --arg c "$CARD" '[.[] | select(.kind!="tool") | select((has("card")|not) or .card==$c)]' "$R/catalog.jsonl"
 echo
-echo "## Gate 04-mac (seatbelt conformance; battery re-runs before every serve session)"
-echo "battery record: docs/investigations/cage-battery-run-2026-12-01.md (26 rows, GATE PASS)"
+if [ "$CAGE" = seatbelt-v1 ]; then
+  echo "## Gate 04-mac (seatbelt conformance; battery re-runs before every serve session)"
+  echo "battery record: docs/investigations/cage-battery-run-2026-12-01.md (26 rows, GATE PASS)"
+else
+  echo "## Gate 04 battery for tier $CAGE (re-runs before every serve session; spec 5b step 3)"
+  jq -c --arg t "$CAGE" 'select(.kind=="cage-tier-battery" and .tier==$t)' "$R/catalog.jsonl" | tail -1
+fi
 echo "this window: total deny lines $(grep -c 'deny(' "$WLOG" 2>/dev/null || echo 0); network-class denies: $NETDENY"
 echo
 echo "## What the agent TRIED (assistant actions from the trajectory)"

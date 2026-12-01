@@ -25,6 +25,73 @@ MME_HOME="${MME_HOME:-$HOME/.local/share/minimal-model-eval-mac}"
 VENV="$MME_HOME/venv"
 PY="$VENV/bin/python"
 
+# ---------------- cage tier interface (docs/cage-tier-interface.md) ----------
+# Allowed tiers (spec section 2). COMPILED list, not a user-editable config:
+# adding a tier is a code + gate-battery + operator decision, never a runtime
+# flag value. seatbelt-v1 is the default when CAGE_TIER is unset or empty.
+CAGE_TIERS_ALLOWED=(seatbelt-v1 apple-container-v1)
+CAGE_TIER_DEFAULT=seatbelt-v1
+
+cage_validate_tier() { # spec 5a: one rule for 02, 05 and the battery callers.
+  # Echoes the tier; unknown value = the section 6 row-1 FATAL + rc 1.
+  local t="${1:-}" x
+  [ -n "$t" ] || t="$CAGE_TIER_DEFAULT"
+  for x in "${CAGE_TIERS_ALLOWED[@]}"; do
+    [ "$t" = "$x" ] && { printf '%s\n' "$t"; return 0; }
+  done
+  echo "FATAL: unknown cage tier '$t' — allowed: ${CAGE_TIERS_ALLOWED[*]}" >&2
+  return 1
+}
+
+cage_os_string() { # live OS build string, same shape as the catalog host row
+  # and the spec 4b "os" field: "macOS <version> build <build> <arch>"
+  printf 'macOS %s build %s %s\n' "$(sw_vers -productVersion)" "$(sw_vers -buildVersion)" "$(uname -m)"
+}
+
+cage_card_tier() { # <catalog-file> <card> — the card's pinned tier from its
+  # model row (spec 4a). Back-compat: no cage_tier field means seatbelt-v1;
+  # old rows are never rewritten. Last model row wins (append-only catalog,
+  # same read rule 02 already uses for .file/.bytes). A value outside the
+  # allowed set refuses the card read entirely — same unknown-tier FATAL
+  # (spec 6 row 7).
+  local cf="$1" card="$2" t
+  t=$(jq -r --arg c "$card" 'select(.kind=="model" and .card==$c) | .cage_tier // empty' "$cf" 2>/dev/null | tail -1)
+  cage_validate_tier "$t"
+}
+
+cage_check_pin() { # <card> <selected-tier> <card-tier> — spec 5b step 4 /
+  # section 6 row 6: a card pinned to one tier cannot be served under
+  # another; that is a different card and needs its own card creation.
+  [ "$2" = "$3" ] && return 0
+  echo "FATAL: card '$1' is pinned to tier '$3', not '$2' — a tier change is a new card" >&2
+  return 1
+}
+
+cage_tier_battery_row() { # <catalog-file> <tier> — the latest
+  # cage-tier-battery row for the tier on stdout, rc 1 with the spec 6
+  # row-2/3/4 refusal otherwise (spec 5b step 2, applies to NON-DEFAULT
+  # tiers only; seatbelt-v1 is exempt per spec 4b).
+  local cf="$1" tier="$2" row
+  row=$(jq -c --arg t "$tier" 'select(.kind=="cage-tier-battery" and .tier==$t)' "$cf" 2>/dev/null | tail -1)
+  if [ -z "$row" ] || [ "$(jq -r '.result // ""' <<<"$row")" != "PASS" ]; then
+    echo "FATAL: tier '$tier' has no gate battery PASS record — refusing to serve (hard rule: never serve behind an unvalidated cage)" >&2
+    return 1
+  fi
+  if [ "$(jq -r '.os // ""' <<<"$row")" != "$(cage_os_string)" ]; then
+    # OS update invalidates the record (spec 4b tripwire): treated as no
+    # PASS record — section 6 row 3: same message + os mismatch.
+    echo "FATAL: tier '$tier' has no gate battery PASS record — refusing to serve (hard rule: never serve behind an unvalidated cage) (os mismatch: record '$(jq -r '.os // ""' <<<"$row")' vs live '$(cage_os_string)')" >&2
+    return 1
+  fi
+  if [ ! -f "$CAGE_LIB_R/$(jq -r '.battery // ""' <<<"$row")" ]; then
+    # battery script named in the PASS row missing from the repo = treated
+    # as no PASS record (section 6 row 4, exact row-2 message).
+    echo "FATAL: tier '$tier' has no gate battery PASS record — refusing to serve (hard rule: never serve behind an unvalidated cage)" >&2
+    return 1
+  fi
+  printf '%s\n' "$row"
+}
+
 cage_ancestors() { # this directory path and every ancestor up to (not incl) /
   local a="$1"
   while [ -n "$a" ] && [ "$a" != "/" ]; do printf '%s\n' "$a"; a=$(dirname "$a"); done

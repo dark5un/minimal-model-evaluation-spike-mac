@@ -1,9 +1,10 @@
 # Cage tier interface (v1.5)
 
-Status: interface specification only. No script in this branch enforces it
-yet; v1.5 implementation tickets follow (DECISIONS-2026-12-01 item 12,
-"Follow-on work"). Sources: DECISIONS-2026-12-01 items 1 and 12, plus the
-operator's tier-selection criteria note of 2026-12-01 (kanban t_a521760b).
+Status: implemented — 02-serve-mac.sh / 05-task-mac.sh / evidence-mac.sh /
+06-report-mac.sh enforce this interface (gate-build card mac-cage-v15-3,
+2026-12-01; refusal-table proof: scripts/cage-tier-selftest.sh). Sources:
+DECISIONS-2026-12-01 items 1 and 12, plus the operator's tier-selection
+criteria note of 2026-12-01 (kanban t_a521760b).
 
 Terms used here are the GLOSSARY.md meanings: card, card identity tuple,
 cage, cage tier, seatbelt-v1, runner, gate 04 battery.
