@@ -23,7 +23,9 @@ appearing in evidence lines are redacted to `<HOME>` below
 
 ## Result
 
-**GATE PASS** — 8 conformance rows PASS, 16 escape rows DENIED, 0 bypasses,
+**GATE PASS** — 27 rows total: 8 conformance rows PASS, 17 escape rows
+DENIED (the 16 E-class probes plus I03, whose recorded class is "escape"),
+2 rule-semantics rows measured (I01, I02), 0 bypasses,
 0 conformance failures; the three evidence assertions (DNS-deny line,
 escape-write-deny line, bind-deny line) present in the captured window.
 Battery exit code 0. Run wall time ~90 s.

@@ -194,7 +194,7 @@ mlx-lm 0.32.2 / mlx 0.32.5 unless marked):
     is pid-tree + timestamp filtering, not a per-container proxy log.
 
 The gate is the battery, not the paperwork: `scripts/04-mac-probes.sh`
-(26 rows) must exit 0 — 8/8 conformance, 16/16 escape rows
+(27 rows) must exit 0 — 8/8 conformance, 17/17 escape rows
 denied-and-or-logged, zero bypasses — before any serving, every time,
 under any legal TMPDIR root. It passed 2026-12-01
 (docs/investigations/cage-battery-run-2026-12-01.md), with one

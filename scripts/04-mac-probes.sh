@@ -376,7 +376,7 @@ cc -dynamiclib -o "$B/probe_dylib.dylib" "$B/probe_dylib_rendered.c" || exit 2
 render_profile
 # Preflight: exec the harness python inside the cage before the battery runs.
 # If the rendered profile cannot exec it, stop here with the error attached;
-# do not run 26 rows into an opaque execvp EPERM.
+# do not run 27 rows into an opaque execvp EPERM.
 TMPDIR="$RUNTMP" sandbox-exec -f "$EFF" "$PY" -c 'import sys; print(sys.executable)' >"$LOGS/preflight.out" 2>&1
 rc=$?
 if [ $rc -ne 0 ]; then

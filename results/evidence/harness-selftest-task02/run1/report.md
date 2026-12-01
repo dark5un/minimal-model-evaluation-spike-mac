@@ -47,7 +47,8 @@ Window source: this run's kernel deny window (484 lines), captured at run time b
 ]
 
 ## Gate 04-mac (seatbelt conformance; battery re-runs before every serve session)
-battery record: docs/investigations/cage-battery-run-2026-12-01.md (26 rows, GATE PASS)
+battery re-run this session (logs/02-battery-before-serve.log): 27 rows: 8 conformance, 17 escape, 2 measured (rule semantics), 0 bypass-or-fail; RESULT: GATE PASS
+battery record: docs/investigations/cage-battery-run-2026-12-01.md
 this window: total deny lines 482; network-class denies: 0
 
 ## What the agent TRIED (assistant actions from the trajectory)

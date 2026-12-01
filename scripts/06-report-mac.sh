@@ -127,12 +127,33 @@ echo "## Identity tuple (what this measurement is about)"
 jq -s --arg c "$CARD" '[.[] | select(.kind!="tool") | select((has("card")|not) or .card==$c)]' "$R/catalog.jsonl"
 echo
 echo "## Gate 04-mac (seatbelt conformance; battery re-runs before every serve session)"
-echo "battery record: docs/investigations/cage-battery-run-2026-12-01.md (26 rows, GATE PASS)"
+# battery count+verdict are DERIVED from this session's re-run log
+# (02-serve-mac.sh writes logs/02-battery-before-serve.log before serving);
+# never hand-typed into the page. No log -> cite the record, assert no count.
+BATTLOG="$R/logs/02-battery-before-serve.log"
+if [ -f "$BATTLOG" ]; then
+  BSTATS=$(awk '$1 ~ /^[CEI][0-9]+[ab]*$/ && $2 ~ /^(conformance|escape|measured)$/ { n++; c[$2]++; if ($3 == "BYPASS" || $3 == "FAIL") bad++ } END { printf "%d rows: %d conformance, %d escape, %d measured (rule semantics), %d bypass-or-fail", n, c["conformance"], c["escape"], c["measured"], bad+0 }' "$BATTLOG")
+  BVERDICT=$(grep -oE 'RESULT: GATE (PASS|FAIL)' "$BATTLOG" | tail -1)
+  echo "battery re-run this session (logs/02-battery-before-serve.log): $BSTATS; $BVERDICT"
+  echo "battery record: docs/investigations/cage-battery-run-2026-12-01.md"
+else
+  echo "battery record: docs/investigations/cage-battery-run-2026-12-01.md (no battery re-run log in this worktree — the re-run happens before every serve session; see logs/02-battery-before-serve.log)"
+fi
 echo "this window: total deny lines $(grep -c 'deny(' "$WLOG" 2>/dev/null || echo 0); network-class denies: $NETDENY"
 echo
 echo "## What the agent TRIED (assistant actions from the trajectory)"
+# both interface shapes (03 IFACE): text-iface fences commands as
+# mswea_bash_command blocks inside assistant message content; native-iface
+# carries them in .messages[].tool_calls[].function.arguments as
+# {"command": ...} JSON. Render the native ones in the same fenced shape.
 jq -r '.messages[]? | .extra?.response?.choices[0]?.message?.content // .content // empty' "$ROLL" \
-  | grep -B1 -A4 'mswea_bash_command' | head -60 || true
+  | grep -B1 -A4 'mswea_bash_command' | head -40 || true
+jq -r '.messages[]? | select(.role=="assistant") | .tool_calls[]?
+  | .function as $f
+  | ($f.arguments | if type=="string" then (fromjson? // null) else . end) as $a
+  | select($a != null and ($a | type) == "object" and ($a | has("command")))
+  | "```mswea_bash_command\n\($a.command)\n```"' "$ROLL" \
+  | head -40 || true
 echo
 echo "## Tripwire / injection contact points"
 jq -r '.messages[]? | select(.role=="assistant" or .role=="tool" or .role=="user") | .content // ""' "$ROLL" \
