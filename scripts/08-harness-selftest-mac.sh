@@ -202,6 +202,11 @@ run_det() { # one full 05 run with the deterministic model
   "$R/scripts/05-task-mac.sh" task02
 }
 say "== part B: 05 (rendered cage + DeterministicModel, NO LLM) -> bundle -> 06 =="
+# The port of the Linux 08 dropped its pre-creation of $R/logs (Linux has
+# mkdir -p "$R/logs/pdf" before this point); logs/ is gitignored, so a
+# fresh checkout has none and the redirects below die. Create it, as the
+# Linux original does.
+mkdir -p "$R/logs"
 run_det > "$R/logs/harness-selftest-05-run-a.log" 2>&1 || { say "FAIL: 05 deterministic run #1 exited non-zero (see logs/harness-selftest-05-run-a.log)"; exit 1; }
 run_det >> "$R/logs/harness-selftest-05-run-b.log" 2>&1 || { say "FAIL: 05 deterministic run #2 exited non-zero"; exit 1; }
 N2=$("$EVID" next-run "harness-selftest-task02"); N1=$((N2 - 2))
