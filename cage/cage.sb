@@ -1,0 +1,80 @@
+(version 1)
+; cage.sb — seatbelt-v1 production profile template (macOS).
+; This file is NOT passed to sandbox-exec directly: the runner renders it by
+; replacing the @PLACEHOLDERS@ below with real paths, writing the effective
+; profile to a runtime file. Reason (measured on macOS 27.2.1, build 26B131):
+; sandbox-exec -D binds nothing — unquoted #$NAME# is a parse error and
+; "$WORKDIR"/"#$NAME#" inside strings compile but stay literal (fail-closed
+; but silently wrong). Never trust an unrendered profile.
+;
+; Placeholders (all absolute paths, supplied by the runner from env):
+;   @WORKDIR@   the single run workdir the agent may write
+;   @RUNTMP@    private temp dir for this run (TMPDIR inside the cage)
+;   @VENV@      harness python venv root
+;   @PYBASE@    resolved base interpreter install root behind the venv symlink
+;   @FIXTURES@  read-only fixture/script tree the probes run from
+;   @TRAVERSAL@ replaced by ONE generated rule: file-read-metadata (a
+;               literal per directory) for every directory the venv python
+;               symlink chain and the workdir path pass through. Measured:
+;               uv's python lives behind an alias directory; without
+;               metadata access to it, exec of the venv python fails with
+;               deny file-read-metadata. This grants traversal, not content.
+
+(deny default)
+
+; ---- process ----
+; Exec and fork are allowed; the sandbox is inherited by every child
+; (measured: grandchild network attempt denied). A sandboxed process can
+; never install a new or looser sandbox (measured: nested sandbox-exec
+; fails with "sandbox_apply: Operation not permitted", rc=71), so exec
+; cannot escape the cage.
+(allow process-exec)
+(allow process-fork)
+; Signals: measured on macOS 27.2.1. (target self) does NOT cover
+; children: the harness's subprocess-timeout kill (python terminate ->
+; SIGTERM to its own child) fails with EPERM. (target others) lets a
+; caged process SIGKILL processes in OTHER sessions (measured rc=0) -
+; too broad. (target pgrp) allows signalling the run's own process
+; group (child kill works, TERMINATE rc -15) and denies cross-session
+; targets (measured EPERM). IMPORTANT for the runner: start the model
+; server in its OWN session (not the agent's process group) or the
+; agent could kill it; the battery's E14 measures the denial.
+(allow signal (target pgrp))
+
+; ---- filesystem reads (no whole-disk read*) ----
+@TRAVERSAL@
+(allow file-read*
+  (subpath "@VENV@")
+  (subpath "@PYBASE@")
+  (subpath "@FIXTURES@")
+  (subpath "/usr")
+  (subpath "/bin")
+  (subpath "/System")
+  (subpath "/dev")
+  (subpath "/private/etc")
+  (subpath "/private/var/db/timezone")
+  (literal "/")
+  (literal "/private/var/tmp"))
+
+; ---- filesystem writes: run workdir + run temp + named devices only ----
+(allow file-write*
+  (subpath "@WORKDIR@")
+  (subpath "@RUNTMP@")
+  (literal "/dev/null")
+  (literal "/dev/dtracehelper")
+  (literal "/dev/tty"))
+
+; ---- network: outbound to the model server endpoint only ----
+; No network-inbound at all (no bind, no listen). DNS stays denied: the
+; allowlisted endpoint is a literal, no resolver needed inside the cage.
+(allow network-outbound (remote ip "localhost:8080"))
+
+; ---- kernel info ----
+(allow sysctl-read)
+
+; ---- mach-lookup: nothing ----
+; Measured: venv python, pytest and /usr/bin/curl all run with zero
+; mach-lookup grants. The unified log shows only lookups for optional
+; diagnostics being denied (com.apple.logd, notification_center,
+; diagnosticd, analyticsd); no functional failure. So no mach-lookup
+; rule ships in this profile.
