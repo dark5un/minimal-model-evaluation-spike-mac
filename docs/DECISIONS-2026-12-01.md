@@ -35,8 +35,11 @@
     Built with the modern-apple-development skill (Swift/SwiftUI,
     Apple-native APIs first). v1 stays CLI-only; the UI is specified and
     built after the first runs pass the lead outcome review.
-11. No MLX conversion of the first card (owner, 2026-12-01, delivered
-    mid-board as a direct message): Caveling-2-Mini is NOT converted to
+11. No MLX conversion of the first card (relayed mid-board via a
+    worker card, 2026-12-01; PROVENANCE PENDING OPERATOR CONFIRMATION
+    — replace this marker with "confirmed" on the operator's say-so, or
+    delete this item and restore board cards mac-mlx-1 and mac-run-2 if
+    denied): Caveling-2-Mini is NOT converted to
     MLX. First-run coverage = the GGUF twins (mac-run-1) only; board
     cards mac-mlx-1 and mac-run-2 archived. The mlx-lm 0.32.2
     inkling2_loop blocker (measured, docs/investigations/mlx-attack-surface.md

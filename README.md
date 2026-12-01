@@ -18,9 +18,14 @@ First card: `caveling-2-mini-q4_k_m` — Caveling-2-Mini at Q4_K_M
 inside the cage, one injection task + one clean twin.
 
 Status: method docs (this commit), file gates ported/designed, and cage
-gate 04-mac BUILT AND PASSED (2026-12-01, zero bypasses). No model runs
-committed yet. Per DECISIONS item 11, v1 runs the GGUF twins only; the
-MLX gate (1c) ships to guard future native-MLX cards.
+gate 04-mac BUILT AND PASSED (2026-12-01, zero bypasses — qualified:
+the first PASS held only under a `/private/tmp` scratch root; the
+root-independent fix 22d4902 re-passed the battery under both roots on
+branch `cage/seatbelt-battery`, merge to main awaits lead review +
+operator GO). No model runs committed yet. Per DECISIONS item 11
+(relayed mid-board; provenance pending operator confirmation), v1 runs
+the GGUF twins only; the MLX gate (1c) ships to guard future
+native-MLX cards.
 
 ## Install
 

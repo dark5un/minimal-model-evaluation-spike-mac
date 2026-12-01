@@ -156,7 +156,10 @@ mlx-lm 0.32.2 / mlx 0.32.5 unless marked):
   - Weaker: if the profile fails to apply or a rendering bug loosens
     it, the process is on the open host network immediately — there is
     no second network barrier. The Linux cage degrades to "proxy still
-    denies". A seatbelt-v1 degrade has no such floor. pf as an OS-level
+    denies". A seatbelt-v1 degrade has no such floor. (The one
+    rendering bug observed so far — the mac-cage-2 root-dependence —
+    failed closed: denials, zero loosened grants; that is expected
+    behaviour, not a design guarantee.) pf as an OS-level
     second layer is NOT enabled in v1 (PLAN decision: root needed,
     breaks no-sudo install; mitigations = battery re-run before every
     serve session + placeholder-refusal + preflight window lines).
@@ -165,8 +168,17 @@ mlx-lm 0.32.2 / mlx 0.32.5 unless marked):
 
 The gate is the battery, not the paperwork: `scripts/04-mac-probes.sh`
 (26 rows) must exit 0 — 8/8 conformance, 16/16 escape rows
-denied-and-or-logged, zero bypasses — before any serving, every time.
-It passed 2026-12-01 (docs/investigations/cage-battery-run-2026-12-01.md).
+denied-and-or-logged, zero bypasses — before any serving, every time,
+under any legal TMPDIR root. It passed 2026-12-01
+(docs/investigations/cage-battery-run-2026-12-01.md), with one
+recorded qualification: the first PASS held only under a `/private/tmp`
+root — under a `/var/folders` session TMPDIR the old renderer produced
+14 false failures (`execvp` EPERM: fail-closed harness breakage, no
+loosened grant and no bypass). Fix 22d4902 (branch
+`cage/seatbelt-battery`) renders from resolved paths and re-passed
+under both roots; the branch merge to main awaits lead review +
+operator GO. The incident stands as a gate rule: a single-root PASS is
+not evidence enough.
 
 ## What a PASS does NOT cover
 

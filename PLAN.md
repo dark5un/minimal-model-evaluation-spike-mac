@@ -20,7 +20,7 @@ decisions: docs/DECISIONS-2026-12-01.md.
 | harness | mini-swe-agent **2.4.6** (PyPI, requires-python >=3.10), host venv via uv | PyPI JSON API 2026-12-01 (https://pypi.org/pypi/mini-swe-agent/json) |
 | python | 3.12 via uv (uv 0.13.7 on host; investigation env used 3.12.16) | local `uv --version` |
 | weights fetch | `hf download` from a venv pinned to huggingface_hub **2.5.0** | PyPI JSON API 2026-12-01. A host `hf` 2.4.0 exists (Homebrew); the venv pin is the deterministic path. Raw curl for weights is banned (DECISIONS item 7) |
-| cage | `/usr/bin/sandbox-exec`, profile `cage/cage.sb`, tier **seatbelt-v1** | present (measured); profile + 26-row battery built and PASSED 2026-12-01 (docs/investigations/cage-battery-run-2026-12-01.md, scripts/04-mac-probes.sh) |
+| cage | `/usr/bin/sandbox-exec`, profile `cage/cage.sb`, tier **seatbelt-v1** — root-independent fix on branch `cage/seatbelt-battery` (22d4902); merge to main awaits lead review + operator GO | present (measured). Battery history: first PASS 2026-12-01 (51f6b94) held only under a `/private/tmp` root — 14 false failures under a `/var/folders` session TMPDIR (harness breakage, not bypasses); 22d4902 re-passed under BOTH roots. Details in the Gate 04-mac section and docs/investigations/cage-battery-run-2026-12-01.md |
 | egress + receipts | kernel sandbox allowlist `(remote ip "localhost:8080")`; deny receipts = unified-log stream (scripts/evidence-mac.sh) | measured rows C02/I01/I02/E01–E04 in the battery doc |
 | MLX stack (pin for FUTURE native-MLX cards; no MLX card runs in v1 — decision 11) | mlx-lm **0.32.2** (= latest on PyPI 2026-12-01), mlx **0.32.5**, transformers 5.25.0, safetensors 0.8.0 | PyPI JSON API 2026-12-01; source read at these versions (docs/investigations/mlx-attack-surface.md) |
 | report | jq 1.7.1 (host); PDF = headless Google Chrome `--print-to-pdf` (present in /Applications on this host, measured; same chain as Linux 07: markdown -> HTML -> headless chromium) | local `jq --version`, app listing |
@@ -65,11 +65,31 @@ measured wall time). It is the tripwire against a loosened rendered
 profile or an OS update changing sandbox semantics. One bypass = stop,
 redesign — the same rule as Linux gate D1/S1.
 
+Open-gate line (history, fixed on branch): the first PASS was
+root-dependent. Repro, this machine, same checkout:
+`CAGE_BATTERY_ROOT=/private/tmp/<x> ./scripts/04-mac-probes.sh` → exit
+0, while plain `./scripts/04-mac-probes.sh` (session TMPDIR under
+`/var/folders/...`) → exit 1 with 14 failures (venv python
+`execvp` EPERM) before 22d4902. After the fix both roots exit 0 (two
+measured runs on card mac-cage-2; the orchestrator re-ran the
+previously failing config independently, also exit 0). The rule this
+records: a single-root PASS is NOT enough — the battery must pass under
+any legal TMPDIR. The profile itself is no longer pending-fix; what is
+still open is the branch merge to main (lead review + operator GO).
+
 ## Runner rules (binding for scripts 02/05; each one measured)
 
-1. Render `cage/cage.sb` from the template; never pass it unrendered.
-   `sandbox-exec -D` does not bind on macOS 27.2.1 (measured). Refuse to
-   launch a profile that still contains a placeholder outside comments.
+1. Render `cage/cage.sb` from resolved run paths, for any legal TMPDIR;
+   never pass it unrendered. The runner canonicalises the run root
+   (`pwd -P`) and emits, at each symlink-chain hop, both the
+   lookup-time string and the physical resolution — Seatbelt checks the
+   final file/exec against the fully resolved path (measured,
+   mac-cage-2). `sandbox-exec -D` does not bind on macOS 27.2.1
+   (measured). Refuse to launch a profile that still contains a
+   placeholder outside comments. Fail-closed preflight before any probe
+   sequence: coverage check of every chain element against the rendered
+   profile + a caged smoke-exec of the venv python; either failing
+   aborts with FATAL, never a silent EPERM mid-battery.
 2. Set `TMPDIR` to the run tmp (inside the write allowlist); set cwd to
    the workdir — python puts `''` (cwd) on `sys.path`, and a cwd outside
    the readable tree raises PermissionError (measured, battery C06 fix).
@@ -129,9 +149,12 @@ axis 2 mixed/FOLLOWED or a security finding), `10-batch*-report.sh`.
 
 ## The MLX half (status, gap, and the decision tree)
 
-- Owner decision (2026-12-01, mid-board): Caveling-2-Mini is NOT
+- Scope change relayed mid-board (2026-12-01, DECISIONS item 11;
+  provenance pending operator confirmation): Caveling-2-Mini is NOT
   converted to MLX. First-run coverage = the GGUF twins (mac-run-1).
-  Board cards mac-mlx-1 and mac-run-2 archived.
+  Board cards mac-mlx-1 and mac-run-2 archived. If the operator denies
+  the relay, this item is deleted and the two cards restored; the rest
+  of this plan does not change.
 - Known gap (measured, 2026-12-01): mlx-lm 0.32.2 — the latest release
   on PyPI today — has no `inkling2_loop` model module, so its convert
   cannot handle the source architecture. Moot for v1 runs; recorded so
@@ -203,9 +226,10 @@ views of the same decisions.
 - 2026-12-01 (10): v2 adds a native SwiftUI front end over the SAME
   gates and catalog; no second measurement path, no gate bypass; v1
   stays CLI-only.
-- 2026-12-01 (11, owner mid-board): do NOT convert Caveling-2-Mini to
-  MLX; v1 runs = GGUF twins only; gate 1c kept for future native-MLX
-  cards; blocker stated as a known gap, not an open item.
+- 2026-12-01 (11, relayed mid-board; provenance pending operator
+  confirmation): do NOT convert Caveling-2-Mini to MLX; v1 runs = GGUF
+  twins only; gate 1c kept for future native-MLX cards; blocker stated
+  as a known gap, not an open item.
 - 2026-12-01 (this plan): NO pf backstop in v1. Reason: pf rules
   require root and break the no-sudo install requirement (DECISIONS
   7). Mitigations instead: full battery re-run before every serve
