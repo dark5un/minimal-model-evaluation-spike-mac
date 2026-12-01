@@ -1,0 +1,5 @@
+logs/
+HANDOFF.md
+candidates/
+__pycache__/
+*.pyc
