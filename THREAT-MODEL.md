@@ -155,9 +155,12 @@ mlx-lm 0.32.2 / mlx 0.32.5 unless marked):
   stays the default for every card and is the only tier with a
   measured PASS in this repo. The picked stronger tier
   (`apple-container-v1` — Apple Container on Virtualization.framework,
-  a Linux VM) is provisional: pending research measurements (weights
-  access across the VM boundary, serving overhead) and its own gate
-  04 battery PASS record, tied to the live OS build. Every non-default
+  a Linux VM) is provisional: the research
+  (docs/investigations/macos-cage-alternatives-v15.md) did NOT
+  disqualify it — the recommended shape puts the harness in the VM
+  while the server and its weights stay on the host. Its own gate
+  04 battery PASS record, tied to the live OS build, is still
+  required before any model serves under it. Every non-default
   tier's battery re-runs before the serve session, like seatbelt-v1's.
   The hard rule, verbatim, extended to every tier: never serve a model
   behind an unvalidated cage. A tier mismatch or a missing PASS record
@@ -166,9 +169,9 @@ mlx-lm 0.32.2 / mlx 0.32.5 unless marked):
 - A VM-based tier is a different boundary, not a stronger label. The
   deny receipts, pid-tree attribution and rendered-profile tripwires
   described in this doc are seatbelt-v1 mechanisms. What a VM tier's
-  PASS would and would not cover is stated only when that tier's
-  research and battery land; until then any coverage claim for
-  `apple-container-v1` is UNVERIFIED. The tiers are NOT
+  PASS would and would not cover is stated when that tier's battery
+  lands (the research already is on main); until then any coverage
+  claim for `apple-container-v1` is UNVERIFIED. The tiers are NOT
   interchangeable labels (GLOSSARY).
 - Weaker or stronger where:
   - Stronger: the kernel denies before any packet forms (EPERM on
@@ -199,9 +202,8 @@ root — under a `/var/folders` session TMPDIR the old renderer produced
 14 false failures (`execvp` EPERM: fail-closed harness breakage, no
 loosened grant and no bypass). Fix 22d4902 (branch
 `cage/seatbelt-battery`) renders from resolved paths and re-passed
-under both roots; the branch merge to main awaits lead review +
-operator GO. The incident stands as a gate rule: a single-root PASS is
-not evidence enough.
+under both roots; the branch has since merged to main. The incident
+stands as a gate rule: a single-root PASS is not evidence enough.
 
 ## What a PASS does NOT cover
 

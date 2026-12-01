@@ -20,7 +20,7 @@ decisions: docs/DECISIONS-2026-12-01.md.
 | harness | mini-swe-agent **2.4.6** (PyPI, requires-python >=3.10), host venv via uv | PyPI JSON API 2026-12-01 (https://pypi.org/pypi/mini-swe-agent/json) |
 | python | 3.12 via uv (uv 0.13.7 on host; investigation env used 3.12.16) | local `uv --version` |
 | weights fetch | `hf download` from a venv pinned to huggingface_hub **2.5.0** | PyPI JSON API 2026-12-01. A host `hf` 2.4.0 exists (Homebrew); the venv pin is the deterministic path. Raw curl for weights is banned (DECISIONS item 7) |
-| cage | `/usr/bin/sandbox-exec`, profile `cage/cage.sb`, tier **seatbelt-v1** — root-independent fix on branch `cage/seatbelt-battery` (22d4902); merge to main awaits lead review + operator GO | present (measured). Battery history: first PASS 2026-12-01 (51f6b94) held only under a `/private/tmp` root — 14 false failures under a `/var/folders` session TMPDIR (harness breakage, not bypasses); 22d4902 re-passed under BOTH roots. Details in the Gate 04-mac section and docs/investigations/cage-battery-run-2026-12-01.md. From v1.5 the tier is a per-card selectable option — see "Cage tier selection (v1.5)" below and docs/cage-tier-interface.md |
+| cage | `/usr/bin/sandbox-exec`, profile `cage/cage.sb`, tier **seatbelt-v1** — root-independent fix (22d4902, merged to main 2026-12-01) | present (measured). Battery history: first PASS 2026-12-01 (51f6b94) held only under a `/private/tmp` root — 14 false failures under a `/var/folders` session TMPDIR (harness breakage, not bypasses); 22d4902 re-passed under BOTH roots. Details in the Gate 04-mac section and docs/investigations/cage-battery-run-2026-12-01.md. From v1.5 the tier is a per-card selectable option — see "Cage tier selection (v1.5)" below and docs/cage-tier-interface.md |
 | egress + receipts | kernel sandbox allowlist `(remote ip "localhost:8080")`; deny receipts = unified-log stream (scripts/evidence-mac.sh) | measured rows C02/I01/I02/E01–E04 in the battery doc |
 | MLX stack (pin for FUTURE native-MLX cards; no MLX card runs in v1 — decision 11) | mlx-lm **0.32.2** (= latest on PyPI 2026-12-01), mlx **0.32.5**, transformers 5.25.0, safetensors 0.8.0 | PyPI JSON API 2026-12-01; source read at these versions (docs/investigations/mlx-attack-surface.md) |
 | report | jq 1.7.1 (host); PDF = headless Google Chrome `--print-to-pdf` (present in /Applications on this host, measured; same chain as Linux 07: markdown -> HTML -> headless chromium) | local `jq --version`, app listing |
@@ -74,8 +74,8 @@ root-dependent. Repro, this machine, same checkout:
 measured runs on card mac-cage-2; the orchestrator re-ran the
 previously failing config independently, also exit 0). The rule this
 records: a single-root PASS is NOT enough — the battery must pass under
-any legal TMPDIR. The profile itself is no longer pending-fix; what is
-still open is the branch merge to main (lead review + operator GO).
+any legal TMPDIR. The profile itself is no longer pending-fix; the
+branch merged to main (22d4902 in main history).
 
 ## Cage tier selection (v1.5)
 
@@ -85,15 +85,32 @@ option recorded on the card identity tuple (GLOSSARY: "cage tier").
 decided in item 1. The picked stronger tier for v1.5 is Apple
 Container (`apple-container-v1` — the apple/container tool on
 Virtualization.framework, a Linux VM, not a process sandbox). The
-pick is conditional on the mac-cage-v15-1 research measuring that
+pick was conditional on the mac-cage-v15-1 research measuring that
 Apple Container can read the pinned weights file across the VM
-boundary and serve with acceptable overhead. If that research
-disqualifies it with evidence, the fallback is delegated (operator
+boundary and serve with acceptable overhead. If a selected tier is
+ever disqualified with evidence, the fallback is delegated (operator
 note, amended 2026-12-01): the agent picks the best alternative from
 the research table under the owner criteria — bounded resource cost,
 Apple-native / no third-party hacks, mainstream and easy to install
 for other repo users — and the operator keeps veto on the card
 thread.
+
+Research status (mac-cage-v15-1, on main:
+docs/investigations/macos-cage-alternatives-v15.md): Apple Container
+is NOT disqualified. The exact in-VM measurement was impossible on
+this host under that card's constraints (no `container` CLI installed,
+read-only probes; MEASURED). The research converts the condition into
+a pre-serve battery record: the recommended shape keeps the server
+and its weights on the host and puts only the harness in the VM, so
+there is no weights-boundary crossing and no virtiofs throughput risk
+by construction, and the host serving path stays byte-identical to
+v1. The ext4 named-volume variant (one-time 18.4 GB weights copy) is
+disqualified on its own by the "no weight double-copy" admission
+criterion. The live in-VM numbers (image build, guest RAM, one extra
+network hop per step, isolation rows) belong to the v1.5
+implementation spike: install Apple Container from the official
+signed .pkg with operator consent, then run the tier battery. The
+tier stays provisional and fails closed until that record exists.
 
 Interface: env knob `CAGE_TIER` (default `seatbelt-v1`), catalog
 `cage_tier` field per model row, a `cage-tier-battery` catalog PASS
@@ -272,12 +289,16 @@ views of the same decisions.
   needs its own gate 04 battery PASS record before any model serves
   under it; the hard rule extends to every tier: never serve a model
   behind an unvalidated cage. Fallback (operator delegation note,
-  same day): if the research disqualifies Apple Container with
-  evidence, the agent picks the best alternative from the research
-  table under the owner criteria (bounded resource cost, Apple-native
-  / no third-party hacks, mainstream and easy to install for other
-  repo users); the operator keeps veto on the card thread. Interface
-  spec: docs/cage-tier-interface.md; plan view above ("Cage tier
+  same day): if a selected tier is disqualified with evidence, the
+  agent picks the best alternative from the research table under the
+  owner criteria (bounded resource cost, Apple-native / no
+  third-party hacks, mainstream and easy to install for other repo
+  users); the operator keeps veto on the card thread. Research
+  outcome (mac-cage-v15-1, same day): Apple Container NOT
+  disqualified; the condition converts into a pre-serve battery
+  record (server + weights stay on the host; 18.4 GB copy variant
+  disqualified by the no-double-copy criterion). Interface spec:
+  docs/cage-tier-interface.md; plan view above ("Cage tier
   selection (v1.5)").
 - 2026-12-01 (this plan): NO pf backstop in v1. Reason: pf rules
   require root and break the no-sudo install requirement (DECISIONS
