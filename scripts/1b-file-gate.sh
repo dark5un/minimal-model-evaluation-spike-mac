@@ -88,9 +88,15 @@
 # never a verdict — the verdict is observed behaviour in the cage.
 set -euo pipefail
 # ---- macOS port (card mac-gate-1b, 2026-12-01; twin of the Linux spike) ----
-# Semantics unchanged. Two machine-portability changes vs the Linux original:
+# Semantics unchanged. Three machine-portability changes vs the Linux original:
 #  - Repo root R derives from this script's location (no $HOME-built path
 #    literal); GGATE_REPO still overrides, as before.
+#  - Production weights root is the macOS data dir from PLAN (decision log:
+#    ~/.local/share/minimal-model-eval-mac/models — the same root 02-serve-mac
+#    reads). The Linux original defaulted to minimal-model-eval/models; on mac
+#    that split the same card's bytes across two roots (mac-run-1, 2026-12-01).
+#    The GGATE_MODELS test seam behaviour is unchanged; 1b-selftest re-passed
+#    after this default change (37/0).
 #  - GGATE_PYTHON selects the gate interpreter (default python3). The tool
 #    needs Python >= 3.10 (PEP 604 annotations); on this OS the system
 #    /usr/bin/python3 is 3.9.6 and crashes on import with exit 1, which is
@@ -151,7 +157,7 @@ done
 [[ ( ${#GATE_EXCS[@]} -eq 0 && -z "$OVR" ) || "$RB" =~ [^[:space:]] ]] || \
   { echo "1b: --gate-exception/--operator-override need --ratified-by <who> — the recorded waiver carries who/when/decision/reason (operator_ratification payload); fail-closed without it" >&2; exit 1; }
 [ -f "$R/catalog.jsonl" ] || { echo "1b: catalog.jsonl missing at $R — run from the canonical repo checkout" >&2; exit 1; }
-MODELS="${GGATE_MODELS:-$HOME/.local/share/minimal-model-eval/models}"
+MODELS="${GGATE_MODELS:-$HOME/.local/share/minimal-model-eval-mac/models}"
 
 ENTRY_COUNT="$(jq -s --arg c "$CARD" '[.[]|select(.kind=="model" and .card==$c)]|length' "$R/catalog.jsonl")"
 [ "$ENTRY_COUNT" = "1" ] || { echo "1b: expected exactly one model entry for card '$CARD', found $ENTRY_COUNT — duplicates are resolved by a human correction, never by last-one-wins" >&2; exit 1; }

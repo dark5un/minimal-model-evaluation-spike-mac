@@ -218,8 +218,22 @@ check "submit marker detected"         bash -c "jq -e '.info.submission != null'
 check "bug.py fixed in workdir"        grep -q 'return a + b' "$B1/workdir/bug.py"
 check "pid-tree sampler populated observed_pids" bash -c "jq -e '.observed_pids | length > 0' '$B1/meta.json' >/dev/null"
 check "cage pgid recorded"             bash -c "jq -e '.cage_pgid > 0' '$B1/meta.json' >/dev/null"
-check "harness generated ZERO network denies in its own window" \
-  bash -c "! grep -q 'network-outbound' '$B1/deny-window.log'"
+# "its own window" = the run's OWN pid tree, per the attribution rule (06 does
+# this for the reports). The raw unified-log window can also carry DENYs by
+# unrelated sandboxed SYSTEM daemons running during the window — measured
+# 2026-12-01: com.apple.BKAgentService(2273) deny(1) network-outbound
+# /private/var/run/mDNSResponder appeared in 4 of 8 selftest windows (strays in
+# committed bundle run2 too — pre-existing flake, not a cage failure). A stray
+# from a pid outside observed_pids must not fail the platform check.
+net_deny_pids() { # pids of network-outbound DENY lines in bundle $1
+  awk '/network-outbound/ && match($0, /\([0-9]+\)/) {print substr($0, RSTART+1, RLENGTH-2)}' \
+    "$1/deny-window.log"
+}
+run_tree_net_denies() { # succeed only when NO network-outbound DENY in the
+  # window belongs to this run's observed pid tree
+  [ -z "$(comm -12 <(net_deny_pids "$1" | sort -u) <(jq -r '.observed_pids[]' "$1/meta.json" | sort -u))" ]
+}
+check "harness generated ZERO network denies in its own window" run_tree_net_denies "$B1"
 RUN=$N1 CARD=harness-selftest MODEL_ID=deterministic IFACE=text "$R/scripts/06-report-mac.sh" task02 > /dev/null 2>&1 || true
 check "06 page written into bundle"    test -s "$B1/report.md"
 check "06 judge: pinned-cage pytest PASS" grep -q 'axis 1 task_outcome: PASS' "$B1/report.md"
