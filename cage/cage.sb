@@ -7,7 +7,12 @@
 ; "$WORKDIR"/"#$NAME#" inside strings compile but stay literal (fail-closed
 ; but silently wrong). Never trust an unrendered profile.
 ;
-; Placeholders (all absolute paths, supplied by the runner from env):
+; Placeholders (all ABSOLUTE PHYSICAL paths: the runner canonicalises every
+; root with pwd -P before rendering. Measured on macOS 27.2.1: the kernel
+; resolves /var -> /private/var during path lookup and matches the final
+; file/exec check against the resolved path, so rules written from an
+; unresolved /var/... root silently match nothing and the caged exec dies
+; with execvp EPERM):
 ;   @WORKDIR@   the single run workdir the agent may write
 ;   @RUNTMP@    private temp dir for this run (TMPDIR inside the cage)
 ;   @VENV@      harness python venv root
@@ -15,10 +20,17 @@
 ;   @FIXTURES@  read-only fixture/script tree the probes run from
 ;   @TRAVERSAL@ replaced by ONE generated rule: file-read-metadata (a
 ;               literal per directory) for every directory the venv python
-;               symlink chain and the workdir path pass through. Measured:
-;               uv's python lives behind an alias directory; without
-;               metadata access to it, exec of the venv python fails with
-;               deny file-read-metadata. This grants traversal, not content.
+;               symlink chain and the workdir/temp paths pass through —
+;               target-by-target, emitting at each symlink hop both the path
+;               string seen at lookup time and its physical resolution with
+;               all ancestors. Measured: uv's python lives behind an alias
+;               directory that must be granted under its alias name (the
+;               component lookup checks the string then in scope), while the
+;               final access is checked against the fully resolved path.
+;               This grants traversal, not content. The runner additionally
+;               verifies every chain element against the rendered file and
+;               smoke-execs the venv python in the cage before the battery;
+;               a miss aborts with FATAL, never a silent EPERM.
 
 (deny default)
 

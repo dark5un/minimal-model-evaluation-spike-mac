@@ -10,7 +10,9 @@ Re-run:
 CAGE_BATTERY_ROOT=<scratch-dir> bash scripts/04-mac-probes.sh
 ```
 
-Default battery root is `$TMPDIR/mac-cage-battery`. The script creates the
+Default battery root is `$TMPDIR/mac-cage-battery`; the script canonicalises
+the root to its physical path (`pwd -P`) before rendering the profile (see
+"Root-independence" below). The script creates the
 uv venv (python 3.12 + pytest), renders the profile, starts stand-in HTTP
 listeners outside the cage on `127.0.0.1:8080` and `::1:8080`, runs the
 probes inside the evidence window, and exits 0 only on GATE PASS.
@@ -25,6 +27,32 @@ appearing in evidence lines are redacted to `<HOME>` below
 0 conformance failures; the three evidence assertions (DNS-deny line,
 escape-write-deny line, bind-deny line) present in the captured window.
 Battery exit code 0. Run wall time ~90 s.
+
+## Root-independence (mac-cage-2, same day)
+
+Root cause, one sentence: Seatbelt checks the final file/exec operation
+against the fully resolved (physical) path while component lookups are
+checked against the path string at that moment — and the runner rendered
+every rule from the caller's unresolved literal `TMPDIR` string, so under a
+`/var/folders/...` root the `venv`/`work`/`runtmp` subpath grants never
+matched the `/private/var/...` paths the kernel tested, and the venv python
+exec died with `execvp()` EPERM (rc=71); only a `/private/tmp`-style root
+passed.
+
+The fix: `chain_dirs()` now emits BOTH the lookup-time string at each
+symlink hop AND its physical resolution (`pwd -P`) with all ancestors;
+the battery root is canonicalised (`B="$(cd "$B" && pwd -P)"`); and
+`check_coverage()` runs against the rendered profile to refuse any path
+element that the profile does not grant — a loud FATAL, never an opaque
+EPERM. Two green runs committed:
+
+| Root | Exit code | Result |
+|---|---|---|
+| `/private/tmp/mmes-cage2` | 0 | GATE PASS, deny assertions present |
+| `$TMPDIR/mac-cage-battery` (resolved `/private/var/folders/.../T/...`) | 0 | GATE PASS, deny assertions present |
+
+Both renders carry the full physical chain; the `/var`-literal count is 0,
+the `/private/var`-literal count is 9 in the session-TMPDIR render.
 
 ## Measured table
 
@@ -102,8 +130,13 @@ launchd: [gui/501:] denied lookup: name = com.apple.logd, requestor = launchctl[
    still contains a placeholder outside comments.
 2. Exec of the venv python needs `file-read-metadata` on every directory of
    the symlink chain (uv keeps a version-alias directory between the venv
-   and the real install). The renderer generates that rule automatically.
-   Grant is traversal-only, not content.
+   and the real install; the alias directory must be granted under its
+   alias name, the resolved chain under its physical name). The renderer
+   generates that rule automatically from the ACTUAL chain of the run —
+   target-by-target, literal and physical at every hop, roots canonicalised
+   with `pwd -P` — and `check_coverage()` plus a caged smoke-exec abort the
+   run with FATAL if any element falls outside what the rendered profile
+   grants. Grant is traversal-only, not content.
 3. No `mach-lookup` grant is needed at all: python, pytest and curl work
    with zero; the denied lookups (logd, notification_center, diagnosticd,
    analyticsd) are optional diagnostics and show up as benign deny lines.

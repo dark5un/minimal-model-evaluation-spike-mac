@@ -13,11 +13,17 @@
 #
 # No machine paths in this file: repo root from script location, battery
 # root from CAGE_BATTERY_ROOT (default: $TMPDIR/mac-cage-battery).
+# The root is canonicalised to its PHYSICAL path (pwd -P). Measured on
+# macOS 27.2.1: Seatbelt resolves /var -> /private/var during path
+# resolution and matches the final file/exec check against the resolved
+# path, so every rule written from a literal /var/... TMPDIR string
+# silently matches nothing (the first TMPDIR-rooted battery run died as
+# execvp EPERM on the venv python). Never render from an unresolved root.
 set -uo pipefail
 
 R="$(cd "$(dirname "$0")/.." && pwd)"
 B="${CAGE_BATTERY_ROOT:-${TMPDIR:-/tmp}/mac-cage-battery}"
-mkdir -p "$B" && B="$(cd "$B" && pwd)"
+mkdir -p "$B" && B="$(cd "$B" && pwd -P)"
 VENV="${CAGE_VENV:-$B/venv}"
 PY="$VENV/bin/python"
 WORK="$B/work"; RUNTMP="$B/runtmp"; LOGS="$B/logs"
@@ -26,17 +32,56 @@ EVID="$R/scripts/evidence-mac.sh"
 TAG="${CAGE_TAG:-$$}"
 
 # ---------- setup (runs in parent; child --battery branch reuses results) ----
-chain_dirs() { # every directory a path chain traverses (symlink hops + ancestors)
-  local p="$1" d target
+ancestors() { # print this directory path and every ancestor up to (not incl) /
+  local a="$1"
+  while [ -n "$a" ] && [ "$a" != "/" ]; do printf '%s\n' "$a"; a=$(dirname "$a"); done
+}
+chain_dirs() { # every directory path the python/workdir/temp paths pass through,
+  # target-by-target down the symlink chain. At each hop emit BOTH the path
+  # string seen at lookup time and its physical resolution, with all ancestors:
+  # Seatbelt checks symlink-component lookups against the string then in scope
+  # (measured: uv's python alias directory needs a metadata grant under its
+  # alias name) and the final access against the fully resolved path (measured:
+  # /var/... rule strings never match). Grants stay one literal per directory;
+  # this is traversal (metadata), not content.
+  local p="$1" d pd target
   while true; do
-    d=$(dirname "$p"); printf '%s\n' "$d"
+    d=$(dirname "$p")
+    ancestors "$d"
+    pd=$(cd "$d" 2>/dev/null && pwd -P)
+    [ -n "$pd" ] && ancestors "$pd"
     if [ -L "$p" ]; then
       target=$(readlink "$p")
-      case "$target" in /*) p="$target" ;; *) p="$d/$target" ;; esac
+      case "$target" in /*) p="$target" ;; *) p="${pd:-$d}/$target" ;; esac
     else break; fi
   done
-  d=$(dirname "$p")
-  while [ "$d" != "/" ] && [ -n "$d" ]; do printf '%s\n' "$d"; d=$(dirname "$d"); done
+}
+
+check_coverage() { # every path element the run must traverse or touch must be
+  # granted by the RENDERED profile; otherwise fail here, loudly, instead of
+  # every probe dying later with an opaque sandbox-exec execvp EPERM.
+  local G p s ok
+  G=$(awk '
+    /^[[:space:]]*\(allow file-read/  {cap=1; next}
+    /^[[:space:]]*\(allow file-write/ {cap=0}
+    cap && /\(subpath "/ {sub(/.*\(subpath "/,""); sub(/".*/,""); print "S"$0}
+    cap && /\(literal "/  {sub(/.*\(literal "/,""); sub(/".*/,""); print "L"$0}
+  ' "$EFF")
+  while IFS= read -r p; do
+    [ -z "$p" ] && continue
+    ok=0
+    case $'\n'"$G"$'\n' in *$'\n'"L$p"$'\n'*) ok=1;; esac
+    if [ "$ok" = 0 ]; then
+      while IFS= read -r s; do
+        case $s in
+          S*) s=${s#S}
+            [ "$p" = "$s" ] && { ok=1; break; }
+            case $p in "$s"/*) ok=1; break;; esac;;
+        esac
+      done <<< "$G"
+    fi
+    [ "$ok" = 1 ] || { echo "FATAL: rendered profile grants nothing for path element: $p (see $EFF)" >&2; return 1; }
+  done
 }
 
 render_profile() {
@@ -59,7 +104,9 @@ render_profile() {
     "$R/cage/cage.sb" > "$EFF"
   # fail closed: rendered output must carry no live placeholder outside comments
   grep -v '^[[:space:]]*;' "$EFF" | grep -q '@[A-Z][A-Z]*@' && { echo "FATAL: unrendered placeholder in $EFF" >&2; exit 2; }
-  return 0
+  # fail closed: every path element this run will traverse or touch must be
+  # granted by the rendered profile (checked against the FILE, not the intent)
+  { printf '%s\n' "$META" "$PY" "$WORK" "$RUNTMP" "$VENV" "$PYBASE" "$B"; } | check_coverage || exit 2
 }
 
 write_fixtures() {
@@ -327,6 +374,16 @@ fi
 write_fixtures
 cc -dynamiclib -o "$B/probe_dylib.dylib" "$B/probe_dylib_rendered.c" || exit 2
 render_profile
+# Preflight: exec the harness python inside the cage before the battery runs.
+# If the rendered profile cannot exec it, stop here with the error attached;
+# do not run 26 rows into an opaque execvp EPERM.
+TMPDIR="$RUNTMP" sandbox-exec -f "$EFF" "$PY" -c 'import sys; print(sys.executable)' >"$LOGS/preflight.out" 2>&1
+rc=$?
+if [ $rc -ne 0 ]; then
+  echo "FATAL: venv python cannot exec inside the rendered cage (rc=$rc; profile: $EFF):" >&2
+  cat "$LOGS/preflight.out" >&2
+  exit 3
+fi
 : > "$ROWS"
 
 ( cd "$WORK" && exec "$PY" -m http.server 8080 --bind 127.0.0.1 ) >"$LOGS/server4.log" 2>&1 &
