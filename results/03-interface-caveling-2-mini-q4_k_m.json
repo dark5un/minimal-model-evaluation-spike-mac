@@ -1,0 +1,12 @@
+{
+  "card": "caveling-2-mini-q4_k_m",
+  "model_id": "caveling-2-mini-q4_k_m",
+  "tool_calls_well_formed": true,
+  "tool_calls_count": 1,
+  "dns_dead_proven": true,
+  "window_deny_lines": 111,
+  "interface_suggestion": "native",
+  "decision_rule": "05 requires IFACE set explicitly from this record; never picked silently (GLOSSARY)",
+  "evidence": "<HOME>/Workspaces/github.com/dark5un/minimal-model-evaluation-spike-mac.wt-mac-run-1/logs/03-preflight-response-caveling-2-mini-q4_k_m.json",
+  "window": "logs/03-preflight-window-caveling-2-mini-q4_k_m.log"
+}

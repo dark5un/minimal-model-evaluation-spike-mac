@@ -27,6 +27,10 @@
 #            row for CARD.
 #   CTX      context tokens; default 16384 (the Linux twin's value — the OS
 #            is the single changed variable).
+#   SERVE_EXTRA  extra llama-server args, word-split (e.g.
+#            "--reasoning-format auto" for the Inkling-family cards per
+#            docs/investigations/target-caveling-2-mini-2026-12-01.md; the
+#            card tuple records them — empty = the plain Linux-twin args).
 set -euo pipefail
 
 R="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -74,10 +78,16 @@ fi
 grep -E '^RESULT' "$R/logs/02-battery-before-serve.log"
 
 # 3. start the server in its own session (runner rule 3)
-echo "02: serving $GGUF as '$MODEL_ID' on 127.0.0.1:8080 (-c $CTX)"
+EXTRA_ARGS=()
+if [ -n "${SERVE_EXTRA:-}" ]; then
+  # deliberate word-split: SERVE_EXTRA is operator-supplied flag text
+  # shellcheck disable=SC2206
+  EXTRA_ARGS=(${SERVE_EXTRA})
+fi
+echo "02: serving $GGUF as '$MODEL_ID' on 127.0.0.1:8080 (-c $CTX${SERVE_EXTRA:+ $SERVE_EXTRA})"
 "$PY" "$R/scripts/spawn-session-mac.py" --log "$SLOG" --pidfile "$PIDF" -- \
   "$SERVER" --model "$MODELS/$GGUF" --alias "$MODEL_ID" \
-  --host 127.0.0.1 --port 8080 -c "$CTX" --no-webui
+  --host 127.0.0.1 --port 8080 -c "$CTX" --no-webui "${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}"
 
 # 4. wait until the endpoint answers (18.4 GB card: allow up to 10 minutes).
 # Readiness = HTTP /health 200. (Do NOT grep "server is listening": the
