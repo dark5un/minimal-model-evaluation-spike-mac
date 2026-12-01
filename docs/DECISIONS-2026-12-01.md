@@ -52,3 +52,33 @@
     custom model_file code is ever admitted it joins the hash-pinned
     card tuple and threat-model class 5 becomes applicable for the MLX
     runner).
+
+## Addendum — operator cage-tier choice, recorded 2026-12-01
+
+Source: the operator's pick relayed on the kanban board (cards
+mac-cage-v15-1 and mac-cage-v15-2 comments, 2026-12-01). This is the
+only human input the v1.5 cage work needed. Items 1-11 above are
+unchanged.
+
+12. Stronger cage tier for v1.5: Apple Container (the
+    apple/container tool on Virtualization.framework — a Linux VM, not
+    a process sandbox). Seatbelt-v1 stays the default tier for every
+    card, exactly as decided in item 1; Apple Container is an
+    operator-selectable stronger option per card, nothing else.
+
+    The choice is conditional. It stands only if the cage research
+    (card mac-cage-v15-1, deliverable
+    docs/investigations/macos-cage-alternatives-v15.md) measures that
+    Apple Container can read the pinned weights file across the VM
+    boundary and serve with acceptable overhead. If that research
+    disqualifies Apple Container with evidence, no other tier may be
+    substituted in its place: the counter-evidence table goes back to
+    the operator for a new pick.
+
+    Consequence: the cage tier becomes a selectable runner option
+    recorded in the card tuple and catalog.jsonl. Each non-default
+    tier gets its own gate 04 battery, and that battery must PASS
+    before any model serves under that tier. The hard rule extends to
+    every tier: never serve a model behind an unvalidated cage.
+    Follow-on work: the interface spec, PLAN.md and THREAT-MODEL.md
+    updates, and the v1.5 implementation tickets.
