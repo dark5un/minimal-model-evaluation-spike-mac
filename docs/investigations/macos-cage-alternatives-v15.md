@@ -28,6 +28,11 @@ Named in THREAT-MODEL.md, restated here only as the target list:
 
 ## Options table
 
+Tier ids below are research labels. The binding tier names live in the
+compiled allowed set (`docs/cage-tier-interface.md` §2): `seatbelt-v1` and
+the reserved `apple-container-v1`; every other tier needs a code + battery +
+operator admission cycle before its name exists in the runner.
+
 | id | tier | adds over seatbelt-v1 | costs | install friction | verdict |
 |---|---|---|---|---|---|
 | A | `seatbelt-v1+pf-v1` | second network barrier that survives a seatbelt failure; pf can log denied packets (pflog) | ~none at runtime | admin/root: every pf change needs it (MEASURED: `/dev/pf` is `crw------- root wheel`, `pfctl -s info` as uid 501 → Permission denied); needs a dedicated cage user (see A2) | keep as the documented opt-in defense-in-depth tier; plan already left it open at this level |
@@ -257,49 +262,68 @@ not disturbed otherwise).
   of each on this host: UNVERIFIED (no VM installed today; a measurement
   belongs in the tier-D battery spike, with a `sha256` match before/after
   the boundary). Do not put the server in the VM for card measurements.
+  The 18.4 GB copy variant also trips the operator's tier admission
+  criterion "no weight double-copy" (docs/cage-tier-interface.md §3):
+  disqualified for card runs by that rule alone.
 - Future macOS-VM tier: Metal works inside (paravirtualized), weights
   shared via virtiofs `VZVirtioFileSystemDeviceConfiguration` (macOS 12+
   header, `macOSGuestAutomountTag` 13+; MEASURED headers) — cost UNVERIFIED.
+
+Status of the DECISIONS item 12 condition ("research measures Apple
+Container reads the pinned weights across the VM boundary and serves with
+acceptable overhead"): this card's constraints (read-only probes, no
+installs; nothing VM-capable is installed on this host — MEASURED) make
+that exact measurement impossible here. What the research establishes
+instead: the condition is satisfiable WITHOUT any weights crossing the
+boundary — the recommended tier-D shape keeps the server (and its weights)
+on the host, so no double-copy and no virtiofs throughput risk exists by
+construction, and the host serving path stays byte-identical to v1 (Metal,
+mmap; RSS 21.3 GiB baseline measured). The open quantity is then only the
+VM harness's own costs (image build, guest RAM, one extra network hop per
+step) plus the tier battery's isolation rows. The live in-VM numbers belong
+in the implementation spike (install `container` from the official pkg with
+operator consent, then its battery). Apple Container is NOT disqualified by
+this research; its condition converts into a pre-serve battery record,
+which is exactly how docs/cage-tier-interface.md §3 already treats it
+(provisional tier, fails closed until measured).
 
 ## Runner interface: making the tier selectable without touching gates or harness
 
 The card tuple already contains "cage tier" (GLOSSARY, binding: changing it
 makes a different card, not a re-measurement). So selectability is plumbing
-around the existing tuple, and per-tier batteries are the gate. Design:
+around the existing tuple, and per-tier batteries are the gate.
 
-1. Tier registry: `cage/tiers/<tier>/manifest.json` —
-   `{"tier": "...", "profiles": [...], "battery": "scripts/<x>",
-   "endpoint": "localhost:8080", "requires": ["sudo:pf" | "install:container"],
-   "receipts": ["unified-log" | "guest-nft-log+squid"]}`. A tier with no
-   registered manifest cannot be selected: the runner refuses (FATAL) —
-   this is the hard rule "never serve behind an unvalidated cage" made
-   mechanical.
-2. Selection: one runner-level knob, `CAGE_TIER=<name>` (env or
-   `--cage <name>` on 02/03/05; default `seatbelt-v1` when unset — the
-   current behaviour, zero change for v1 cards). 00-newcard records the
-   tier into the card's catalog.jsonl entry at creation; 05 copies it into
-   meta.json (`cage_tier`, plus `profile_sha256` and
-   `battery_pass_ts` per run). 06/07 render it into the page: a row whose
-   cage tier differs is visibly a different card token extension (e.g.
-   `caveling-2-mini-q4_k_m` under `agent-vm-v1` is recorded as its own
-   card tuple row, never merged into the seatbelt rows).
-3. Gate order per tier (same shape as today): battery for THAT tier runs
-   before every serve session; one bypass → stop, redesign. Tier rows:
+The BINDING design is `docs/cage-tier-interface.md` (on main): the allowed
+tier set is a compiled list in `scripts/cage-mac.sh`, not a user-editable
+config; a `cage-tier-battery` catalog record (tied to the OS build) must
+exist and the tier battery must re-run before every serve; `CAGE_TIER`
+defaults to `seatbelt-v1`; unknown or unvalidated tiers refuse fail-closed.
+That spec makes the hard rule "never serve behind an unvalidated cage"
+mechanical. This research section keeps only what the spec does not fix:
+what each tier's battery must contain, and the receipts adapter.
+
+1. Per-tier battery content (the spec names the record, not the rows):
    seatbelt-v1 → existing 04-mac-probes (26 rows, PASS history);
-   dual-seatbelt-v1 → 04 rows + a server-profile battery (bind-only on the
-   endpoint, no writes, no outbound, preflight GET still succeeds);
-   seatbelt-v1+pf-v1 → 04 rows + pf assertions under sudo (anchor loaded,
-   raw-IP egress DENIED for the cage uid, loopback allowlist works,
-   pflog line present); agent-vm-v1 → guest-side battery (raw-IP TCP egress
-   probe — the #2062 lesson: never test isolation by hostname —, DNS dead
-   on the internal net, gateway-port probes per caveats 2, proxy allow
-   round-trip, canary contact visible in the Squid log).
-4. Receipt adapter: the evidence bundle keeps its shape; only the stream
-   changes (`evidence-mac.sh` already isolates capture — a tier manifests
-   its capture command; guest logs are collected into the same
-   `deny-window.log` slot with the tier named in `meta.json`).
-5. Untouched by all of this: gates 1b/1c (file content), 03 preflight
-   logic (it reads `endpoint` from the manifest — one line), harness pin,
+   dual-seatbelt (server-caged variant) → 04 rows + a server-profile
+   battery (bind-only on the endpoint, no writes, no outbound, preflight
+   GET still succeeds — the serve-path measurement owed per section B);
+   seatbelt-v1+pf → 04 rows + pf assertions under sudo (anchor loaded,
+   raw-IP egress DENIED for the cage uid, loopback allowlist works, pflog
+   line present); agent-vm (`apple-container-v1`) → guest-side battery:
+   raw-IP TCP egress probe (the #2062 lesson: never test isolation by
+   hostname — DNS failure is not proof), DNS dead on the internal net,
+   host-gateway port probes per caveat 2, proxy allow round-trip, canary
+   contact visible in the Squid log, plus the weights/serving measurement
+   DECISIONS item 12 makes the tier admission condition.
+2. Receipts adapter: the evidence bundle keeps its shape; only the stream
+   changes (`evidence-mac.sh` already isolates capture; guest logs and the
+   Squid access log land in the same `deny-window.log` slot with the tier
+   named in `meta.json`).
+3. Endpoint literal: stays a per-tier recorded value (the interface spec
+   carries it; for the VM tier it becomes the vmnet gateway address, see
+   caveat 2 — an address change is an egress-implementation tuple change,
+   hence its own card row).
+4. Untouched by all of this: gates 1b/1c (file content), harness pin,
    fixtures, verdict axes.
 
 ## Linux-twin comparability (netns + proxy, restated)
