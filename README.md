@@ -98,7 +98,13 @@ triple-hash check.
 ```sh
 scripts/00-newcard.sh caveling-2-mini-q4_k_m \
   caveman-so/caveling-2-mini-GGUF Caveling-2-Mini-Q4_K_M.gguf \
-  ec4b4b4114cf8375abc1cf42d6c41971b778e2ba
+  ec4b4b4114cf8375abc1cf42d6c41971b778e2ba \
+  --upstream thinkingmachines/Inkling-2-Mini@fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+# Gate 1b requires an explicit upstream choice: --upstream <repo>@<sha>
+# or --no-upstream. The script refuses to guess (the GGUF's own origin
+# claim is attacker-writable). CAGE_TIER env pins the cage tier on the
+# model row; absent = seatbelt-v1. Selftest: scripts/00-selftest.sh
+# (fixtures only, no network).
 # then, in order: 02-serve, 03-preflight, 05-task task01, 05-task task02,
 # 06-report, 07-pdf — see PLAN.md "Steps and gates"
 ```
