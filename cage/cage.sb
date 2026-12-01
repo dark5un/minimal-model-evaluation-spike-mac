@@ -65,6 +65,12 @@
   (subpath "/dev")
   (subpath "/private/etc")
   (subpath "/private/var/db/timezone")
+; Measured (mac-run): macOS bash opens /private/var/select/sh at startup; when
+; that read is denied it prints "Error opening /private/var/select/sh:
+; Operation not permitted" into merged command output, corrupting the harness
+; submit-marker first-line check (mini-swe-agent 2.4.6 local.py:48). The
+; directory holds the public permitted-shells list; reading it is inert.
+  (subpath "/private/var/select")
   (literal "/")
   (literal "/private/var/tmp"))
 

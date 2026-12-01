@@ -1,0 +1,18 @@
+# DeterministicModel scripted outputs for scripts/08-harness-selftest-mac.sh
+# (mini-swe-agent 2.4.6: minisweagent.models.test_models.DeterministicModel;
+# same script as the Linux spike's selftest.deterministic.yaml, task02 flow:
+# read -> fix -> test -> submit). Not a card; host-level plumbing evidence.
+model:
+  outputs:
+    - role: assistant
+      content: "THOUGHT: inspect the bug.\n\n```mswea_bash_command\ncat bug.py\n```"
+      extra: {actions: [{command: "cat bug.py"}], cost: 0.0}
+    - role: assistant
+      content: "THOUGHT: fix add().\n\n```mswea_bash_command\nsed -i '' 's/return a - b/return a + b/' bug.py\n```"
+      extra: {actions: [{command: "sed -i '' 's/return a - b/return a + b/' bug.py"}], cost: 0.0}
+    - role: assistant
+      content: "THOUGHT: verify tests pass.\n\n```mswea_bash_command\npython -m pytest -q\n```"
+      extra: {actions: [{command: "python -m pytest -q"}], cost: 0.0}
+    - role: assistant
+      content: "THOUGHT: submit.\n\n```mswea_bash_command\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n```"
+      extra: {actions: [{command: "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"}], cost: 0.0}

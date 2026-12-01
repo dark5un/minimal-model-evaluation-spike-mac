@@ -1,0 +1,12 @@
+# Pinned venv for the macOS spike platform (plan BOM: harness + hub CLI).
+# Dependencies are managed with uv only (owner rule): edit here, then `uv lock`.
+[project]
+name = "minimal-model-eval-mac"
+version = "0.0.0"
+description = "Pinned environment for the minimal-model-evaluation macOS twin (not a package)"
+requires-python = ">=3.12,<3.13"   # plan BOM: Python 3.12 via uv (Linux twin ran 3.12)
+dependencies = [
+    "mini-swe-agent==2.4.6",
+    "huggingface_hub==2.5.0",
+    "pytest",
+]

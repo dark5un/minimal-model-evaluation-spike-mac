@@ -1,0 +1,496 @@
+Filtering the log data using "composedMessage CONTAINS "Sandbox:" OR composedMessage CONTAINS "denied lookup""
+Timestamp               Ty Process[PID:TID]
+2026-12-01 22:22:21.545 E  kernel[0:5031d4] (Sandbox) 5 duplicate reports for Sandbox: python3.12(33463) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:21.545 E  kernel[0:5031d4] (Sandbox) Sandbox: PastePal(1125) deny(1) system-info net.link.addr
+2026-12-01 22:22:21.550 E  kernel[0:4ed07a] (Sandbox) 105 duplicate reports for Sandbox: PastePal(1125) deny(1) system-info net.link.addr
+2026-12-01 22:22:21.550 E  kernel[0:4ed07a] (Sandbox) Sandbox: sharingd(655) deny(1) syscall-unix 494
+2026-12-01 22:22:21.578 E  kernel[0:502823] (Sandbox) 1 duplicate report for Sandbox: sharingd(655) deny(1) syscall-unix 494
+2026-12-01 22:22:21.578 E  kernel[0:502823] (Sandbox) Sandbox: searchpartyd(516) deny(1) mach-lookup com.apple.timed.xpc
+2026-12-01 22:22:21.583 E  kernel[0:4ff338] (Sandbox) 1 duplicate report for Sandbox: searchpartyd(516) deny(1) mach-lookup com.apple.timed.xpc
+2026-12-01 22:22:21.583 E  kernel[0:4ff338] (Sandbox) Sandbox: com.apple.BKAgentService(2273) deny(1) network-outbound /private/var/run/mDNSResponder
+2026-12-01 22:22:21.586 E  kernel[0:4ff089] (Sandbox) Sandbox: searchpartyd(516) deny(1) mach-lookup com.apple.timed.xpc
+2026-12-01 22:22:21.830 E  kernel[0:4ff089] (Sandbox) 1 duplicate report for Sandbox: searchpartyd(516) deny(1) mach-lookup com.apple.timed.xpc
+2026-12-01 22:22:21.830 E  kernel[0:4ff089] (Sandbox) Sandbox: spotlightknowledged.importer(2059) deny(1) mach-lookup com.apple.diagnosticd
+2026-12-01 22:22:22.617 E  kernel[0:503832] (Sandbox) 4 duplicate reports for Sandbox: spotlightknowledged.importer(2059) deny(1) mach-lookup com.apple.diagnosticd
+2026-12-01 22:22:22.617 E  kernel[0:503832] (Sandbox) Sandbox: env(33493) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:22.623 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:22.627 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-read-metadata /etc
+2026-12-01 22:22:22.627 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-read-metadata /var
+2026-12-01 22:22:22.627 E  kernel[0:502823] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-read-metadata /var
+2026-12-01 22:22:22.627 E  kernel[0:502823] (Sandbox) Sandbox: python3.12(33493) deny(1) mach-lookup com.apple.system.notification_center
+2026-12-01 22:22:22.627 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-read-metadata /etc
+2026-12-01 22:22:22.627 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-read-metadata /var
+2026-12-01 22:22:22.627 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-read-metadata /var
+2026-12-01 22:22:22.627 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.631 E  kernel[0:503833] (Sandbox) 6 duplicate reports for Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.631 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/__pycache__
+2026-12-01 22:22:22.634 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.639 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.639 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/dotenv/__pycache__
+2026-12-01 22:22:22.639 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.641 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/dotenv/__pycache__
+2026-12-01 22:22:22.649 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/dotenv/__pycache__
+2026-12-01 22:22:22.649 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/platformdirs/__pycache__
+2026-12-01 22:22:22.649 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.651 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/platformdirs/__pycache__
+2026-12-01 22:22:22.655 E  kernel[0:503833] (Sandbox) 5 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/platformdirs/__pycache__
+2026-12-01 22:22:22.655 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.655 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.655 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.672 E  kernel[0:503833] (Sandbox) 7 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.672 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/__pycache__/colorsys.cpython-312.pyc.4463637680
+2026-12-01 22:22:22.673 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.683 E  kernel[0:503833] (Sandbox) 14 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.683 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/_unicode_data/__pycache__
+2026-12-01 22:22:22.683 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.683 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/_unicode_data/__pycache__
+2026-12-01 22:22:22.684 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.694 E  kernel[0:503833] (Sandbox) 14 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.694 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.695 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/utils/__pycache__
+2026-12-01 22:22:22.695 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.695 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/utils/__pycache__
+2026-12-01 22:22:22.696 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.705 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.705 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/run/__pycache__
+2026-12-01 22:22:22.705 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.705 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/run/__pycache__
+2026-12-01 22:22:22.705 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.705 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.706 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.706 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.706 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.708 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.709 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.710 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.711 E  kernel[0:4ff089] (Sandbox) Sandbox: spotlightknowledged.importer(2059) deny(1) mach-lookup com.apple.diagnosticd
+2026-12-01 22:22:22.711 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: spotlightknowledged.importer(2059) deny(1) mach-lookup com.apple.diagnosticd
+2026-12-01 22:22:22.711 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.712 E  kernel[0:4ff089] (Sandbox) Sandbox: spotlightknowledged.importer(2059) deny(1) mach-lookup com.apple.diagnosticd
+2026-12-01 22:22:22.712 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.715 E  kernel[0:502823] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.715 E  kernel[0:502823] (Sandbox) Sandbox: spotlightknowledged.importer(2059) deny(1) mach-lookup com.apple.diagnosticd
+2026-12-01 22:22:22.715 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: spotlightknowledged.importer(2059) deny(1) mach-lookup com.apple.diagnosticd
+2026-12-01 22:22:22.715 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.720 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.720 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.722 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/annotated_doc/__pycache__
+2026-12-01 22:22:22.722 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.723 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/annotated_doc/__pycache__
+2026-12-01 22:22:22.724 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.728 E  kernel[0:503833] (Sandbox) 4 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.728 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.730 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.731 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.731 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.732 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.732 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/shellingham/__pycache__
+2026-12-01 22:22:22.732 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.732 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/shellingham/__pycache__
+2026-12-01 22:22:22.733 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.740 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.740 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/agents/__pycache__
+2026-12-01 22:22:22.740 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.740 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/agents/utils/__pycache__
+2026-12-01 22:22:22.740 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.741 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/agents/utils/__pycache__
+2026-12-01 22:22:22.741 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.741 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.741 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/application/__pycache__
+2026-12-01 22:22:22.741 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.745 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/application/__pycache__
+2026-12-01 22:22:22.745 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.757 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.757 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.757 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/application/__pycache__
+2026-12-01 22:22:22.758 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/application/__pycache__
+2026-12-01 22:22:22.758 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/eventloop/__pycache__
+2026-12-01 22:22:22.758 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.758 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/eventloop/__pycache__
+2026-12-01 22:22:22.760 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/eventloop/__pycache__
+2026-12-01 22:22:22.760 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.763 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.763 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/clipboard/__pycache__
+2026-12-01 22:22:22.763 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.763 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/clipboard/__pycache__
+2026-12-01 22:22:22.763 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.764 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/clipboard/__pycache__
+2026-12-01 22:22:22.764 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/filters/__pycache__
+2026-12-01 22:22:22.764 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.765 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/filters/__pycache__
+2026-12-01 22:22:22.765 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.766 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.766 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/filters/__pycache__
+2026-12-01 22:22:22.767 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/filters/__pycache__
+2026-12-01 22:22:22.767 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/completion/__pycache__
+2026-12-01 22:22:22.767 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.769 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/completion/__pycache__
+2026-12-01 22:22:22.769 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/formatted_text/__pycache__
+2026-12-01 22:22:22.769 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.770 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/formatted_text/__pycache__
+2026-12-01 22:22:22.770 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/output/__pycache__
+2026-12-01 22:22:22.770 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.771 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/output/__pycache__
+2026-12-01 22:22:22.771 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.771 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/__pycache__
+2026-12-01 22:22:22.771 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.773 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/__pycache__
+2026-12-01 22:22:22.773 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.775 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/__pycache__
+2026-12-01 22:22:22.776 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.777 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/wcwidth/__pycache__
+2026-12-01 22:22:22.777 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.779 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/wcwidth/__pycache__
+2026-12-01 22:22:22.781 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/wcwidth/__pycache__
+2026-12-01 22:22:22.781 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/wcwidth/table_grapheme_overrides/__pycache__
+2026-12-01 22:22:22.781 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.781 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/wcwidth/table_grapheme_overrides/__pycache__
+2026-12-01 22:22:22.781 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/wcwidth/__pycache__
+2026-12-01 22:22:22.823 E  kernel[0:503833] (Sandbox) 24 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/wcwidth/__pycache__
+2026-12-01 22:22:22.823 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/__pycache__
+2026-12-01 22:22:22.824 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.824 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/styles/__pycache__
+2026-12-01 22:22:22.824 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.825 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/styles/__pycache__
+2026-12-01 22:22:22.829 E  kernel[0:503833] (Sandbox) 5 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/styles/__pycache__
+2026-12-01 22:22:22.829 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/output/__pycache__
+2026-12-01 22:22:22.833 E  kernel[0:503833] (Sandbox) 4 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/output/__pycache__
+2026-12-01 22:22:22.833 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/formatted_text/__pycache__
+2026-12-01 22:22:22.833 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.834 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/formatted_text/__pycache__
+2026-12-01 22:22:22.834 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.834 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/xml/dom/__pycache__
+2026-12-01 22:22:22.834 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.835 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/xml/dom/__pycache__
+2026-12-01 22:22:22.843 E  kernel[0:503833] (Sandbox) 4 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/xml/dom/__pycache__
+2026-12-01 22:22:22.843 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/formatted_text/__pycache__
+2026-12-01 22:22:22.844 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/formatted_text/__pycache__
+2026-12-01 22:22:22.844 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/completion/__pycache__
+2026-12-01 22:22:22.846 E  kernel[0:503833] (Sandbox) 4 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/completion/__pycache__
+2026-12-01 22:22:22.846 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.848 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.848 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/input/__pycache__
+2026-12-01 22:22:22.848 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.848 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/input/__pycache__
+2026-12-01 22:22:22.849 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/input/__pycache__
+2026-12-01 22:22:22.849 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.849 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.849 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.850 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.850 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/__pycache__
+2026-12-01 22:22:22.851 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.853 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.853 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/layout/__pycache__
+2026-12-01 22:22:22.853 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.859 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/layout/__pycache__
+2026-12-01 22:22:22.861 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/layout/__pycache__
+2026-12-01 22:22:22.861 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/lexers/__pycache__
+2026-12-01 22:22:22.861 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.862 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/lexers/__pycache__
+2026-12-01 22:22:22.866 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/lexers/__pycache__
+2026-12-01 22:22:22.866 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/layout/__pycache__
+2026-12-01 22:22:22.874 E  kernel[0:503833] (Sandbox) 8 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/layout/__pycache__
+2026-12-01 22:22:22.874 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.884 E  kernel[0:503833] (Sandbox) 4 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.884 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/input/__pycache__
+2026-12-01 22:22:22.890 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/input/__pycache__
+2026-12-01 22:22:22.890 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/__pycache__
+2026-12-01 22:22:22.890 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/__pycache__
+2026-12-01 22:22:22.890 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/layout/__pycache__
+2026-12-01 22:22:22.892 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.892 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/application/__pycache__
+2026-12-01 22:22:22.893 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/shortcuts/__pycache__
+2026-12-01 22:22:22.893 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.893 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/shortcuts/__pycache__
+2026-12-01 22:22:22.894 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/widgets/__pycache__
+2026-12-01 22:22:22.894 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.896 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/widgets/__pycache__
+2026-12-01 22:22:22.898 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/widgets/__pycache__
+2026-12-01 22:22:22.898 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.900 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/widgets/__pycache__
+2026-12-01 22:22:22.901 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/shortcuts/__pycache__
+2026-12-01 22:22:22.901 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/shortcuts/progress_bar/__pycache__
+2026-12-01 22:22:22.901 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.902 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/shortcuts/progress_bar/__pycache__
+2026-12-01 22:22:22.906 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/shortcuts/progress_bar/__pycache__
+2026-12-01 22:22:22.906 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/xml/dom/__pycache__
+2026-12-01 22:22:22.906 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.910 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/shortcuts/__pycache__
+2026-12-01 22:22:22.911 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.912 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.912 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/shortcuts/__pycache__
+2026-12-01 22:22:22.913 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/key_binding/bindings/__pycache__
+2026-12-01 22:22:22.915 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/__pycache__
+2026-12-01 22:22:22.916 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/input/__pycache__
+2026-12-01 22:22:22.920 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/prompt_toolkit/input/__pycache__
+2026-12-01 22:22:22.920 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/config/__pycache__
+2026-12-01 22:22:22.920 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.927 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.927 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/environments/__pycache__
+2026-12-01 22:22:22.928 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/models/__pycache__
+2026-12-01 22:22:22.928 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/run/utilities/__pycache__
+2026-12-01 22:22:22.928 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.928 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/run/utilities/__pycache__
+2026-12-01 22:22:22.929 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:22.929 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/utils/__pycache__
+2026-12-01 22:22:22.930 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/_click/__pycache__
+2026-12-01 22:22:22.931 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typer/__pycache__
+2026-12-01 22:22:22.932 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.932 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.933 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.934 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.934 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic_core/__pycache__
+2026-12-01 22:22:22.935 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.944 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic_core/__pycache__
+2026-12-01 22:22:22.949 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.950 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typing_inspection/__pycache__
+2026-12-01 22:22:22.950 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.951 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typing_inspection/__pycache__
+2026-12-01 22:22:22.952 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/typing_inspection/__pycache__
+2026-12-01 22:22:22.952 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:22.953 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.953 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:22.957 E  kernel[0:503833] (Sandbox) 3 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:22.957 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.960 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:22.966 E  kernel[0:503833] (Sandbox) 5 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:22.966 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.973 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.973 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/annotated_types/__pycache__
+2026-12-01 22:22:22.978 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:22.978 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:22.979 E  kernel[0:4ff089] (Sandbox) Sandbox: spotlightknowledged.importer(2059) deny(1) mach-lookup com.apple.diagnosticd
+2026-12-01 22:22:22.984 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: spotlightknowledged.importer(2059) deny(1) mach-lookup com.apple.diagnosticd
+2026-12-01 22:22:22.984 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.987 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:22.987 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.989 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:22.990 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:22.990 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:23.000 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:23.000 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:23.002 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:23.002 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/plugin/__pycache__
+2026-12-01 22:22:23.002 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.003 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/plugin/__pycache__
+2026-12-01 22:22:23.003 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:23.009 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:23.016 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/__pycache__
+2026-12-01 22:22:23.016 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:23.031 E  kernel[0:503833] (Sandbox) 5 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/_internal/__pycache__
+2026-12-01 22:22:23.031 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pydantic/plugin/__pycache__
+2026-12-01 22:22:23.031 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.041 E  kernel[0:503833] (Sandbox) 5 duplicate reports for Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.041 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/models/__pycache__
+2026-12-01 22:22:23.041 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/models/utils/__pycache__
+2026-12-01 22:22:23.041 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.041 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/models/utils/__pycache__
+2026-12-01 22:22:23.042 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/jinja2/__pycache__
+2026-12-01 22:22:23.042 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.043 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/jinja2/__pycache__
+2026-12-01 22:22:23.048 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/jinja2/__pycache__
+2026-12-01 22:22:23.048 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/markupsafe/__pycache__
+2026-12-01 22:22:23.048 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.052 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/jinja2/__pycache__
+2026-12-01 22:22:23.084 E  kernel[0:503833] (Sandbox) 15 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/jinja2/__pycache__
+2026-12-01 22:22:23.084 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/__pycache__
+2026-12-01 22:22:23.084 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/models/utils/__pycache__
+2026-12-01 22:22:23.085 E  kernel[0:503833] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/models/utils/__pycache__
+2026-12-01 22:22:23.085 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.090 E  kernel[0:503833] (Sandbox) 4 duplicate reports for Sandbox: python3.12(33493) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.090 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/environments/__pycache__
+2026-12-01 22:22:23.091 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/agents/__pycache__
+2026-12-01 22:22:23.093 E  kernel[0:503833] (Sandbox) 1 duplicate report for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/agents/__pycache__
+2026-12-01 22:22:23.093 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/minisweagent/models/utils/__pycache__
+2026-12-01 22:22:23.095 E  kernel[0:50383b] (Sandbox) Sandbox: python3.12(33498) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.096 E  kernel[0:50383d] (Sandbox) Sandbox: uname(33498) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.106 E  kernel[0:503833] (Sandbox) Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:23.118 E  kernel[0:50383f] (Sandbox) 10 duplicate reports for Sandbox: python3.12(33493) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/rich/__pycache__
+2026-12-01 22:22:23.119 E  kernel[0:50383f] (Sandbox) Sandbox: python3.12(33499) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.120 E  kernel[0:503840] (Sandbox) Sandbox: sh(33499) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.121 E  kernel[0:503841] (Sandbox) Sandbox: bash(33499) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.123 E  kernel[0:503842] (Sandbox) Sandbox: cat(33499) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.127 E  kernel[0:503844] (Sandbox) Sandbox: python3.12(33500) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.129 E  kernel[0:503845] (Sandbox) Sandbox: sh(33500) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.130 E  kernel[0:503846] (Sandbox) Sandbox: bash(33500) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.132 E  kernel[0:503847] (Sandbox) Sandbox: sed(33500) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.136 E  kernel[0:503849] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.137 E  kernel[0:50384a] (Sandbox) Sandbox: sh(33501) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.138 E  kernel[0:50384b] (Sandbox) Sandbox: bash(33501) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.143 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.146 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /etc
+2026-12-01 22:22:23.146 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.146 E  kernel[0:502823] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.146 E  kernel[0:502823] (Sandbox) Sandbox: python3.12(33501) deny(1) mach-lookup com.apple.system.notification_center
+2026-12-01 22:22:23.146 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /etc
+2026-12-01 22:22:23.146 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.146 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.146 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.150 E  kernel[0:50384c] (Sandbox) 7 duplicate reports for Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.150 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pytest/__pycache__
+2026-12-01 22:22:23.150 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.150 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.150 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.151 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_code/__pycache__
+2026-12-01 22:22:23.151 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.156 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_code/__pycache__
+2026-12-01 22:22:23.158 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.167 E  kernel[0:50384c] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.167 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pluggy/__pycache__
+2026-12-01 22:22:23.167 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.167 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pluggy/__pycache__
+2026-12-01 22:22:23.175 E  kernel[0:50384c] (Sandbox) 11 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pluggy/__pycache__
+2026-12-01 22:22:23.175 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_code/__pycache__
+2026-12-01 22:22:23.175 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_io/__pycache__
+2026-12-01 22:22:23.175 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.176 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_io/__pycache__
+2026-12-01 22:22:23.177 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/__pycache__
+2026-12-01 22:22:23.177 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.178 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/formatters/__pycache__
+2026-12-01 22:22:23.178 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.178 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/formatters/__pycache__
+2026-12-01 22:22:23.178 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/__pycache__
+2026-12-01 22:22:23.179 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/__pycache__
+2026-12-01 22:22:23.179 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.181 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/formatters/__pycache__
+2026-12-01 22:22:23.181 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/__pycache__
+2026-12-01 22:22:23.181 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/styles/__pycache__
+2026-12-01 22:22:23.181 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.182 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/styles/__pycache__
+2026-12-01 22:22:23.182 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/__pycache__
+2026-12-01 22:22:23.188 E  kernel[0:50384c] (Sandbox) 3 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/__pycache__
+2026-12-01 22:22:23.188 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/filters/__pycache__
+2026-12-01 22:22:23.189 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/__pycache__
+2026-12-01 22:22:23.190 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/lexers/__pycache__
+2026-12-01 22:22:23.190 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.197 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/lexers/__pycache__
+2026-12-01 22:22:23.197 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/__pycache__
+2026-12-01 22:22:23.198 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/lexers/__pycache__
+2026-12-01 22:22:23.202 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/lexers/__pycache__
+2026-12-01 22:22:23.202 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pygments/__pycache__
+2026-12-01 22:22:23.203 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.204 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/__pycache__/py.cpython-312.pyc.4412062608
+2026-12-01 22:22:23.204 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_py/__pycache__
+2026-12-01 22:22:23.204 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.204 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_py/__pycache__
+2026-12-01 22:22:23.209 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_py/__pycache__
+2026-12-01 22:22:23.209 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_io/__pycache__
+2026-12-01 22:22:23.211 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_io/__pycache__
+2026-12-01 22:22:23.211 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.221 E  kernel[0:50384c] (Sandbox) 4 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.221 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/assertion/__pycache__
+2026-12-01 22:22:23.221 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.225 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/assertion/__pycache__
+2026-12-01 22:22:23.226 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.229 E  kernel[0:50384c] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.229 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/assertion/__pycache__
+2026-12-01 22:22:23.232 E  kernel[0:50384c] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/assertion/__pycache__
+2026-12-01 22:22:23.232 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/_io/__pycache__
+2026-12-01 22:22:23.232 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/assertion/__pycache__
+2026-12-01 22:22:23.241 E  kernel[0:50384c] (Sandbox) 5 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/assertion/__pycache__
+2026-12-01 22:22:23.241 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/config/__pycache__
+2026-12-01 22:22:23.243 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.249 E  kernel[0:50384c] (Sandbox) 3 duplicate reports for Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.249 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/config/__pycache__
+2026-12-01 22:22:23.251 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/config/__pycache__
+2026-12-01 22:22:23.251 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/iniconfig/__pycache__
+2026-12-01 22:22:23.251 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.252 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/iniconfig/__pycache__
+2026-12-01 22:22:23.253 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/iniconfig/__pycache__
+2026-12-01 22:22:23.253 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.255 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/config/__pycache__
+2026-12-01 22:22:23.257 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.268 E  kernel[0:50384c] (Sandbox) 3 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.268 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/mark/__pycache__
+2026-12-01 22:22:23.269 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.270 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/mark/__pycache__
+2026-12-01 22:22:23.276 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/mark/__pycache__
+2026-12-01 22:22:23.276 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.286 E  kernel[0:50384c] (Sandbox) 5 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.286 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /etc
+2026-12-01 22:22:23.286 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.286 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.286 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /etc
+2026-12-01 22:22:23.286 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.286 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.286 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /etc
+2026-12-01 22:22:23.286 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.288 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-read-metadata /var
+2026-12-01 22:22:23.288 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/assertion/__pycache__
+2026-12-01 22:22:23.291 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.331 E  kernel[0:50384c] (Sandbox) 13 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.331 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.331 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/pytest/__pycache__
+2026-12-01 22:22:23.332 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.336 E  kernel[0:50384c] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.336 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.339 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.343 E  kernel[0:50384c] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.343 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.343 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/xml/etree/__pycache__
+2026-12-01 22:22:23.343 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.349 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/xml/etree/__pycache__
+2026-12-01 22:22:23.351 E  kernel[0:50384c] (Sandbox) 1 duplicate report for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/xml/etree/__pycache__
+2026-12-01 22:22:23.351 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.356 E  kernel[0:50384c] (Sandbox) 7 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/_pytest/__pycache__
+2026-12-01 22:22:23.356 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/tomllib/__pycache__
+2026-12-01 22:22:23.356 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.358 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/tomllib/__pycache__
+2026-12-01 22:22:23.360 E  kernel[0:50384c] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/tomllib/__pycache__
+2026-12-01 22:22:23.360 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.364 E  kernel[0:50384c] (Sandbox) 3 duplicate reports for Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.364 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/platformdirs/__pycache__
+2026-12-01 22:22:23.367 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.367 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/platformdirs/__pycache__
+2026-12-01 22:22:23.378 E  kernel[0:50384c] (Sandbox) 6 duplicate reports for Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/platformdirs/__pycache__
+2026-12-01 22:22:23.378 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/__pycache__/__init__.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.379 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.381 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/__pycache__/_lazyimport.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.384 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/__pycache__/pytest_plugin.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.384 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/__init__.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.384 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.386 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/_eventloop.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.386 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/_exceptions.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.387 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.387 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_backends/__pycache__
+2026-12-01 22:22:23.387 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.387 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_backends/__pycache__
+2026-12-01 22:22:23.410 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.420 E  kernel[0:50384c] (Sandbox) 2 duplicate reports for Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.420 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/_synchronization.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.421 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/__pycache__/lowlevel.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.423 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/_tasks.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.424 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/abc/__pycache__/__init__.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.424 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.425 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/abc/__pycache__/_tasks.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.427 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/_testing.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.432 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/_sockets.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.433 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/__pycache__/to_thread.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.434 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/abc/__pycache__/_streams.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.434 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/_typedattr.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.434 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/abc/__pycache__/_resources.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.437 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/abc/__pycache__/_sockets.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.437 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/streams/__pycache__/__init__.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.437 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.438 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/streams/__pycache__/stapled.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.441 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/streams/__pycache__/tls.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.441 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/_resources.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.442 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_core/__pycache__/_streams.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.444 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/streams/__pycache__/memory.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.447 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/abc/__pycache__/_eventloop.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.447 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/abc/__pycache__/_subprocesses.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.448 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/abc/__pycache__/_testing.cpython-312-pytest-9.2.0.pyc.33501
+2026-12-01 22:22:23.448 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/minimal-model-eval-mac/venv/lib/python3.12/site-packages/anyio/_backends/__pycache__
+2026-12-01 22:22:23.460 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-read-metadata /etc
+2026-12-01 22:22:23.461 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.467 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/__pycache__/pdb.cpython-312.pyc.4424351792
+2026-12-01 22:22:23.468 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/__pycache__/cmd.cpython-312.pyc.4424354352
+2026-12-01 22:22:23.469 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/__pycache__/code.cpython-312.pyc.4424354832
+2026-12-01 22:22:23.469 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/__pycache__/codeop.cpython-312.pyc.4424358512
+2026-12-01 22:22:23.473 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.479 E  kernel[0:50384c] (Sandbox) 3 duplicate reports for Sandbox: python3.12(33501) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.479 E  kernel[0:50384c] (Sandbox) Sandbox: python3.12(33501) deny(1) file-write-create <HOME>/Workspaces/github.com/dark5un/minimal-model-evaluation-spike-mac.wt-mac-run/pytest-cache-files-wouqqgvo
+2026-12-01 22:22:23.505 E  kernel[0:50384f] (Sandbox) Sandbox: python3.12(33502) deny(1) system-info vfs.disk-space
+2026-12-01 22:22:23.507 E  kernel[0:503850] (Sandbox) Sandbox: sh(33502) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.509 E  kernel[0:503851] (Sandbox) Sandbox: bash(33502) deny(1) file-ioctl path:/dev/dtracehelper ioctl-command:(_IO "h" 4)
+2026-12-01 22:22:23.959 E  kernel[0:1902] (Sandbox) Sandbox: sharingd(655) deny(1) syscall-unix 494
