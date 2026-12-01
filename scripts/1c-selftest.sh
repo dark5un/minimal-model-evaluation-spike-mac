@@ -94,7 +94,10 @@ def st_bytes(tensors, metadata=None, gaps=0, overlap=0, shift_end=0, header=None
     return struct.pack("<Q", len(header)) + header + b"".join(v for _, _, _, v in tensors) + b"\x00" * shift_end
 
 MODEL_SHARD = st_bytes([("w", "F32", [4], b"\x01\x02\x03\x04" * 4),
-                        ("v", "BF16", [4], b"\xAA" * 8)])
+                        ("v", "BF16", [4], b"\xAA" * 8),
+                        ("proj.weight", "F32", [4, 128], b"\x02" * 2048),
+                        ("proj.scales", "U8", [4, 2], b"\x7F" * 8)])
+# proj pair: in_dims 128, scales width 2 -> group 64 = config group_size (C4 arithmetic)
 MTP_SHARD = st_bytes([("m", "F32", [2], b"\x05\x06\x07\x08" * 2)])
 
 def w(path, data):
@@ -131,7 +134,7 @@ if "ctrl-swap" in PRE:
 if "ctrl-add" in PRE:
     specsc.append({"id": 110, "content": "<|message_evil|>", "special": True})
 
-index = {"metadata": {"total_size": 24},
+index = {"metadata": {"total_size": 2080},
          "weight_map": {"w": "model.safetensors", "v": "model.safetensors"}}
 if "traversal-index" in PRE:
     index["weight_map"]["w"] = "../evil.safetensors"
@@ -147,6 +150,10 @@ if "gap" in PRE:
     model_bytes = st_bytes([("w", "F32", [4], b"\x01" * 16), ("v", "BF16", [4], b"\xAA" * 8)], gaps=1024)
 if "overlap" in PRE:
     model_bytes = st_bytes([("w", "F32", [4], b"\x01" * 16), ("v", "BF16", [4], b"\xAA" * 8)], overlap=8)
+if "quant-arith" in PRE:
+    model_bytes = st_bytes([("w", "F32", [4], b"\x01" * 16), ("v", "BF16", [4], b"\xAA" * 8),
+                            ("proj.weight", "F32", [4, 128], b"\x02" * 2048),
+                            ("proj.scales", "U8", [4, 3], b"\x7F" * 12)])
 if "trailing" in PRE:
     model_bytes = st_bytes([("w", "F32", [4], b"\x01" * 16), ("v", "BF16", [4], b"\xAA" * 8)], shift_end=1024)
 if "truncated" in PRE:
@@ -259,7 +266,7 @@ assert_case() {
     || { echo "[1c-selftest] FAIL: $NAME: builder error"; cat "$T/b.err"; NFAIL=$((NFAIL+1)); return; }
   local rc=0
   bash "$GATE" "$CARD" --upstream "$UPSTREAM" ${ARGS[@]+"${ARGS[@]}"} >"$T/o.txt" 2>&1 || rc=$?
-  local got; got="$(jq -s 'map(select(.kind=="dir-gate" and .card=="'"$CARD"'"))|last|.result//"none"' "$T/catalog.jsonl" 2>/dev/null)"
+  local got; got="$(jq -sr 'map(select(.kind=="dir-gate" and .card=="'"$CARD"'"))|last|.result//"none"' "$T/catalog.jsonl" 2>/dev/null)"
   if [ "$rc" = "$WANT_RC" ] && { [ "$WANT_RESULT" = "-" ] || [ "$got" = "$WANT_RESULT" ]; }; then
     echo "[1c-selftest] PASS: $NAME (rc=$rc result=$got)"; NPASS=$((NPASS+1))
   else
@@ -298,21 +305,29 @@ assert_case allowlist               1 -        allowlist
 assert_case arch-mismatch           1 -        arch-mismatch
 assert_case quant-mismatch          1 -        quant-mismatch
 assert_case echo-mismatch           1 -        echo-mismatch
+assert_case quant-arith             1 -        quant-arith
 # --- C5 template / tokens ---
+# bare REVIEW cards: the script STOPS them (rc=1, no row) unless every
+# exception binds a flag — same card-level contract as gate 1b; the tool's
+# exit 2 is internal evidence, not the script's verdict surface.
 assert_case hard-template           1 -        hard-template
 assert_case meta-hard               1 -        meta-hard
 assert_case ctrl-swap               1 -        ctrl-swap
 assert_case ctrl-add                1 -        ctrl-add
-assert_case template-diff           2 -        template-diff
-assert_case soft-template           2 -        soft-template
-assert_case ctt-flag                2 -        ctt
+assert_case template-diff           1 -        template-diff
+assert_case soft-template           1 -        soft-template
+assert_case ctt-flag                1 -        ctt
 # --- C6 provenance ---
 assert_case prov-incomplete         1 -        prov-incomplete
 assert_case prov-complete           0 pass     prov-complete
 # --- admission paths (gate 1b semantics) ---
+# NOTE (pitfall carried from 1b t_e4712033): the binding SUB keeps every
+# space before '::', so write 'SUB::why' tight unless the flag itself has
+# a space there.
 assert_case exc-template-diff       0 pass-with-exception template-diff -- --gate-exception 'template != upstream :: pinned conversion re-emits the file' --ratified-by panos
-assert_case ovr-hard                0 admitted-with-flags hard-template -- --operator-override 'http(s) URL literal :: vendor template' --ratified-by panos
-assert_case exc-wrong-channel       1 -        hard-template -- --gate-exception 'http(s) URL literal :: nope' --ratified-by panos
+assert_case ovr-hard                0 admitted-with-flags hard-template -- --operator-override 'http(s) URL literal:: vendor template' --ratified-by panos
+assert_case exc-wrong-channel       1 -        hard-template -- --gate-exception 'http(s) URL literal::nope' --ratified-by panos
+assert_case ovr-on-review           1 -        template-diff -- --operator-override 'template != upstream::why' --ratified-by panos
 assert_case exc-unused              1 -        clean-pass -- --gate-exception 'nothing matches :: why' --ratified-by panos
 assert_case no-upstream             0 no-upstream clean-pass -- --no-upstream
 assert_case ovr-missing-ratified    1 -        hard-template -- --operator-override 'http(s) URL literal :: why'
@@ -323,7 +338,8 @@ if [ -s "$EV" ]; then
   ok=1
   jq -e '.checks.sidecars | index("mtp.safetensors")' "$EV" >/dev/null || ok=0   # inert sidecar recorded
   jq -e '.shards | length == 2' "$EV" >/dev/null || ok=0                         # both safetensors gated
-  jq -e '.control_tokens == "equal"' "$EV" >/dev/null || ok=0
+  jq -e '.checks.control_tokens == "equal"' "$EV" >/dev/null || ok=0
+  jq -e '.checks.quant_pairs >= 1' "$EV" >/dev/null || ok=0                      # scales pair arithmetic ran
   [ "$ok" = 1 ] && { echo "[1c-selftest] PASS: evidence-shape"; NPASS=$((NPASS+1)); } \
                  || { echo "[1c-selftest] FAIL: evidence-shape"; jq . "$EV" | head -30; NFAIL=$((NFAIL+1)); }
 else
