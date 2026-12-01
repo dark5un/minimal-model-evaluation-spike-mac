@@ -57,7 +57,7 @@ is NOT enabled in v1 — see the decision log below.
 
 ## Gate 04-mac — already passed, re-runs every serve session
 
-`scripts/04-mac-probes.sh` (26 rows: 8 conformance, 16 escape, 2
+`scripts/04-mac-probes.sh` (27 rows: 8 conformance, 17 escape, 2
 semantics) PASSED on 2026-12-01: 0 bypasses, every escape denied and
 kernel-logged. Table in docs/investigations/cage-battery-run-2026-12-01.md.
 Decided here: the battery re-runs before every serve session (~90 s

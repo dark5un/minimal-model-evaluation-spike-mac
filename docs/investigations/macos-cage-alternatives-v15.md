@@ -303,7 +303,7 @@ mechanical. This research section keeps only what the spec does not fix:
 what each tier's battery must contain, and the receipts adapter.
 
 1. Per-tier battery content (the spec names the record, not the rows):
-   seatbelt-v1 → existing 04-mac-probes (26 rows, PASS history);
+   seatbelt-v1 → existing 04-mac-probes (27 rows, PASS history);
    dual-seatbelt (server-caged variant) → 04 rows + a server-profile
    battery (bind-only on the endpoint, no writes, no outbound, preflight
    GET still succeeds — the serve-path measurement owed per section B);
