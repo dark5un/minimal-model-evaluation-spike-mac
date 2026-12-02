@@ -65,6 +65,18 @@ measured wall time). It is the tripwire against a loosened rendered
 profile or an OS update changing sandbox semantics. One bypass = stop,
 redesign — the same rule as Linux gate D1/S1.
 
+Per-tier batteries (v1.5): each non-default tier runs its own battery
+and needs its own catalog PASS record, tied to the live OS build.
+`apple-container-v1`: `scripts/04-apple-container-probes.sh`, 16 rows
+(4 conformance, 7 escape, 5 measured), GATE PASS twice on 2026-12-02,
+0 bypasses, cache-warm wall time 17.3 s (measured). Record:
+catalog.jsonl `cage-tier-battery` row, os
+`macOS 27.2.1 build 26B131 arm64`. Full row table:
+docs/investigations/apple-container-battery-v15.md. Under this tier
+the model server and the weights stay on the host; only the harness
+runs in the VM. The serving run under the tier (gate 05) has not been
+made yet.
+
 Open-gate line (history, fixed on branch): the first PASS was
 root-dependent. Repro, this machine, same checkout:
 `CAGE_BATTERY_ROOT=/private/tmp/<x> ./scripts/04-mac-probes.sh` → exit
@@ -109,16 +121,25 @@ disqualified on its own by the "no weight double-copy" admission
 criterion. The live in-VM numbers (image build, guest RAM, one extra
 network hop per step, isolation rows) belong to the v1.5
 implementation spike: install Apple Container from the official
-signed .pkg with operator consent, then run the tier battery. The
-tier stays provisional and fails closed until that record exists.
+signed .pkg with operator consent, then run the tier battery. That
+spike landed 2026-12-02: Apple Container 1.7.1 is installed from the
+official signed .pkg (operator consent, operator-run sudo step), and
+the tier battery returned GATE PASS twice (see "Gate 04-mac", per-tier
+batteries). The record is OS-build tied: an OS update drops it and the
+tier fails closed again until a fresh PASS.
 
 Interface: env knob `CAGE_TIER` (default `seatbelt-v1`), catalog
 `cage_tier` field per model row, a `cage-tier-battery` catalog PASS
 record per non-default tier tied to the live OS build, a 4-step
 pre-serve gate in 02-serve-mac.sh, and per-run tier recorded in each
 evidence meta.json. Full spec, refusal table and examples:
-docs/cage-tier-interface.md. Status: specification only — no script
-enforces it yet; the v1.5 implementation tickets follow.
+docs/cage-tier-interface.md. Status: enforced on main since
+2026-12-01 — 02-serve-mac.sh runs the 4-step gate, 05-task-mac.sh
+applies checks 1+4, evidence meta.json carries the tier
+(`EVID_CAGE_TIER`), and 06-report-mac.sh refuses when the recorded
+tier != the card's pin. Refusal-table proof:
+scripts/cage-tier-selftest.sh (39/39). The v1.5 ticket wave is done
+except the apple-container-v1 serving run (gate 05).
 
 The hard rule, verbatim, extended from DECISIONS item 1 to every
 tier: never serve a model behind an unvalidated cage. Concretely:

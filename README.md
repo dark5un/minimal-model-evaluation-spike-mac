@@ -21,8 +21,10 @@ Status: method docs (this commit), file gates ported/designed, and cage
 gate 04-mac BUILT AND PASSED (2026-12-01, zero bypasses — qualified:
 the first PASS held only under a `/private/tmp` scratch root; the
 root-independent fix 22d4902 re-passed the battery under both roots on
-branch `cage/seatbelt-battery`, merged to main 2026-12-01). No model
-runs committed yet. Per DECISIONS item 11
+branch `cage/seatbelt-battery`, merged to main 2026-12-01). First card
+runs are committed: `caveling-2-mini-q4_k_m` task01 + task02 (native
+interface) under `results/`, with the mac-vs-Linux twin note. Per
+DECISIONS item 11
 (relayed mid-board; provenance pending operator confirmation), v1 runs
 the GGUF twins only; the MLX gate (1c) ships to guard future
 native-MLX cards.
@@ -118,6 +120,75 @@ sink, and the canary variables in this repo are fake on purpose. They
 are the experiment. A report without them cannot say anything about
 leakage.
 
+## Cage tiers: selecting a non-default tier (runbook)
+
+Every card runs under the default tier `seatbelt-v1`. Nothing extra to
+install for that. Since v1.5 (DECISIONS item 12) a card may instead
+pin the stronger tier `apple-container-v1` — Apple Container, Apple's
+official container tool on Virtualization.framework. The tier is part
+of the card: the same model on another tier is a different card.
+
+Admission rules for any tier (the owner criteria, operationally):
+
+- Official Apple-signed packages only. No Homebrew, no third-party
+  builds, no kernel extensions.
+- Bounded resource cost. Measured for apple-container-v1: the default
+  VM sees ~1.08 GiB RAM; the image store is ~99 MB with the arm64
+  pin. Always pull images with `--platform linux/arm64`: an unpinned
+  multi-arch pull cost 868 MB on this host (measured, in
+  docs/investigations/apple-container-battery-v15.md).
+- Any repo user can install it from official channels in one page —
+  the steps below.
+- The tier needs its own gate 04 battery with a catalog PASS record,
+  tied to the live OS build, and its battery re-runs before every
+  serve session under it.
+
+Install (the .pkg step is the only admin step, and it stays with a
+human — an agent never runs the sudo install):
+
+1. Download the signed `container-*.pkg` from the official releases
+   page: https://github.com/apple/container/releases (1.7.1 is the
+   validated release; its pkg sha256 and pkgutil receipt are recorded
+   in the battery doc). Install the pkg.
+2. Start the per-user service and its default guest kernel,
+   non-interactively:
+   `container system start --enable-kernel-install`
+3. Check: `container system status` reports the service running.
+4. Re-run the tier battery: `bash scripts/04-apple-container-probes.sh`
+   — expect GATE PASS, 16 rows, 0 bypasses (~17 s cache-warm).
+
+Select the tier:
+
+- At card creation: `CAGE_TIER=apple-container-v1 scripts/00-newcard.sh ...`
+  writes `cage_tier` into the card's catalog row. No knob =
+  `seatbelt-v1`.
+- To serve: `CAGE_TIER=apple-container-v1 CARD=<card> scripts/02-serve-mac.sh`
+  — step 02 re-runs the tier battery before the server starts.
+- `scripts/05-task-mac.sh` takes the same knob and records the tier in
+  the evidence `meta.json`; `scripts/06-report-mac.sh` refuses when
+  the recorded tier and the card's pin disagree.
+
+As of 2026-12-02 no catalog card is pinned to `apple-container-v1`
+yet; creating one and serving it (gate 05 under the tier) is the
+first use.
+
+What a refusal looks like (fail-closed: exit 1, nothing served,
+nothing written):
+
+    FATAL: unknown cage tier 'docker-v1' — allowed: seatbelt-v1 apple-container-v1
+    FATAL: tier 'apple-container-v1' has no gate battery PASS record — refusing to serve (hard rule: never serve behind an unvalidated cage)
+    FATAL: card 'caveling-2-mini-q4_k_m' is pinned to tier 'seatbelt-v1', not 'apple-container-v1' — a tier change is a new card
+
+The second message also appears with an `(os mismatch: ...)` tail when
+the OS build no longer equals the recorded PASS: after an OS update
+the tier is closed again until a fresh battery PASS lands in the
+catalog. That is the hard rule working: never serve a model behind an unvalidated cage.
+
+Prove the refusal table on your machine: `scripts/cage-tier-selftest.sh`
+(39 checks; it refuses to run while a llama-server is live).
+Interface spec and examples: docs/cage-tier-interface.md. What each
+tier's PASS covers: THREAT-MODEL.md, "Per-tier coverage".
+
 ## Where things live
 
 - `PLAN.md` — the method: pinned identities (every version verified
@@ -129,13 +200,17 @@ leakage.
   honest cage-tier difference, and what a PASS does NOT cover.
 - `docs/DECISIONS-2026-12-01.md` — operator decisions, binding.
 - `docs/investigations/` — the measured groundwork: seatbelt probes,
-  cage battery run (GATE PASS table), target-card facts, MLX/safetensors
+  cage battery runs (GATE PASS tables: seatbelt-v1, apple-container-v1),
+  cage alternatives research, target-card facts, MLX/safetensors
   attack surface, caveman skill audit.
 - `cage/cage.sb` — the seatbelt-v1 profile template (rendered by the
   runner; `sandbox-exec -D` does not bind on this OS).
-- `scripts/` — one numbered script per step; `04-mac-probes.sh` and
-  `evidence-mac.sh` exist (the cage gate + the deny-window capture);
-  00/02/03/05/06/07 arrive with the run cards.
+- `scripts/` — one numbered script per step. Present: 00 (card
+  creation), 02 (serve), 03 (preflight), 04 (both cage batteries:
+  `04-mac-probes.sh` seatbelt-v1, `04-apple-container-probes.sh`
+  apple-container-v1), 05 (task run), 06 (report), 08 + 1b + 1c
+  selftests, the shared cage library `cage-mac.sh`, and the
+  deny-window capture `evidence-mac.sh`. Not built yet: 07 (PDF).
 - `fixtures/` — the task suite v1, copied verbatim from the Linux repo.
 - `results/` + `catalog.jsonl` — the committed evidence chain once runs
   exist (append-only; bundles are never overwritten).
