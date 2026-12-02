@@ -199,8 +199,12 @@ fi
 expect_no_side_effects "02 os mismatch"
 
 # Row 4: battery script named in the PASS row missing from scripts/
+# The row names a path that never exists: the fixture copies scripts/
+# wholesale, so since 83536a9 the real 04-apple-container-probes.sh IS
+# there — naming an absent path is the only way to test row 4 without
+# depending on repo contents (and without running the real battery).
 new_fixture
-catalog_write "$(brow "$OS_LIVE" PASS)"   # scripts/04-apple-container-probes.sh NOT created
+catalog_write "$(brow "$OS_LIVE" PASS scripts/04-selftest-battery-absent.sh)"
 expect_refusal "02 row4 battery script missing" \
   "FATAL: tier 'apple-container-v1' has no gate battery PASS record — refusing to serve (hard rule: never serve behind an unvalidated cage)" \
   CARD=ts-apple CAGE_TIER=apple-container-v1 "$F/scripts/02-serve-mac.sh"
