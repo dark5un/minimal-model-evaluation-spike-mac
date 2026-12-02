@@ -90,7 +90,7 @@ write_guest_fixtures() {
 import http.server, json, os, socket, statistics, struct, sys, threading, time
 
 def emit(pid, res, detail=""):
-    print("PROBE\t%s\t%s\t%s" % (pid, res, detail).replace("\n", " "), flush=True)
+    print(("PROBE\t%s\t%s\t%s" % (pid, res, detail)).replace("\n", " "), flush=True)
 
 def tcp(host, port, timeout=4):
     try:
