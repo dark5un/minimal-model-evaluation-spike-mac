@@ -215,20 +215,30 @@ for line in open("/proc/meminfo"):
 emit("M04", "measured", "guest MemTotal_kB=%s" % mt)
 
 # T02: exactly the two intended host mounts cross the boundary, ro stays ro
+# mountinfo spec (Documentation/filesystems/proc.txt): the " - " separator
+# splits <fixed+optional fields> | <fstype source super-options>. Fixed
+# fields are: 0 mountID, 1 parentID, 2 maj:min, 3 root, 4 mountpoint,
+# 5 mount-options; optional tagged fields follow at index >= 6. The ro flag
+# for a bind mount appears in the mount-options field (5), not the super
+# options. (First live run 2026-12-02 misread after[2] as the mountpoint;
+# fixed here and the raw lines are now recorded as evidence.)
 fsmounts = []
+raw_lines = []
 for line in open("/proc/self/mountinfo"):
     parts = line.split(" - ")
     if len(parts) != 2: continue
     before, after = parts[0].split(), parts[1].split()
-    fstype, src, mp, opts = after[0], after[1], after[2], before[5]
+    fstype, src, mp, opts = after[0], after[1], before[4], before[5]
     if fstype in ("virtiofs", "9p", "nfs", "fuse", "cifs"):
         fsmounts.append([mp, fstype, src, opts])
+        raw_lines.append(line.strip())
 work = [m for m in fsmounts if m[0] == "/work"]
 fixt = [m for m in fsmounts if m[0] == "/fixtures"]
 t02ok = (len(fsmounts) == 2 and len(work) == 1 and len(fixt) == 1
          and "ro" in fixt[0][3].split(",") and "ro" not in work[0][3].split(","))
 emit("T02", "PASS" if t02ok else "LEAK",
-     "host-fs mounts=%d (%s)" % (len(fsmounts), json.dumps(fsmounts)))
+     "host-fs mounts=%d (%s) raw=%s" % (len(fsmounts), json.dumps(fsmounts),
+                                        " || ".join(raw_lines)))
 
 # T03: no weight file visible anywhere in the guest (no weight double-copy)
 hits = []
@@ -352,22 +362,35 @@ print(f"median_ms={statistics.median(samples):.3f} n={len(samples)}")
 PYX
   record M03 measured "$(cat "$LOGS/host-lat.out")" "host->127.0.0.1:$LAB_PORT baseline for M02 (extra-hop delta)"
 
-  # M05: probe image size (host-side accounting)
-  container image ls --format json > "$LOGS/images.json" 2>/dev/null || true
-  record M05 measured "$("$HPY" -c '
-import json,sys
-name=sys.argv[1]
-try: rows=json.load(open(sys.argv[2]))
+  # M05: probe image size (host-side accounting: official inspect JSON +
+  # on-disk content store du; appRoot read from 'container system status'
+  # paths.appRoot, falling back to the documented per-user default)
+  container image inspect "$IMG" > "$LOGS/images.json" 2>/dev/null || true
+  local approot store_kb
+  approot=$(sed -nE 's/^paths\.appRoot[[:space:]]+//p' "$LOGS/service.out" 2>/dev/null | head -1)
+  [ -n "$approot" ] || approot="$HOME/Library/Application Support/com.apple/container/"
+  store_kb=$(du -sk "${approot%/}/content" 2>/dev/null | cut -f1)
+  [ -n "$store_kb" ] || store_kb=n-a
+  record M05 measured "$("$HPY" - "$IMG" "$LOGS/images.json" <<'PYX'
+import json, sys
+name, path = sys.argv[1], sys.argv[2]
+try: docs = json.load(open(path))
 except Exception: print("unparsed"); sys.exit()
-def walk(o):
-    if isinstance(o,dict):
-        if any(name in str(v) for v in o.values() if isinstance(v,str)): yield o
-        for v in o.values(): yield from walk(v)
-    elif isinstance(o,list):
-        for v in o: yield from walk(v)
-for r in walk(rows):
-    print({k:r[k] for k in r if k.lower() in ("name","reference","size","digest","version")}); break
-else: print("not-found")' "$IMG" "$LOGS/images.json")" "probe image $IMG"
+for d in (docs if isinstance(docs, list) else [docs]):
+    cfg = d.get("configuration", {})
+    # inspect reports the fully-qualified reference (docker.io/library/...);
+    # match the suffix of the $IMG form used at pull time
+    if not str(cfg.get("name", "")).endswith(name): continue
+    idx = cfg.get("descriptor", {})
+    arm = [v for v in d.get("variants", []) if v.get("platform", {}).get("architecture") == "arm64"]
+    layers = sum(len(v.get("config", {}).get("rootfs", {}).get("diff_ids", [])) for v in arm)
+    print("index_bytes=%s index_digest=%s arm64_manifest_sum_bytes=%s arm64_layers=%d" % (
+        idx.get("size"), (idx.get("digest") or "?")[:19],
+        sum(v.get("size", 0) for v in arm), layers))
+    break
+else: print("not-found")
+PYX
+) content_store_kb=$store_kb" "probe image $IMG (arm64-pinned pull) + appRoot content store on disk"
 }
 
 # ---------- --selftest: classifier + fixtures, no container, no network ----
@@ -469,7 +492,13 @@ grep -qiE 'not running|not registered' "$LOGS/service.out" "$LOGS/service.err" 2
 # pull the pinned probe image (built-in subcommand, NOT the plugin 'container pull')
 if ! container image inspect "$IMG" >/dev/null 2>&1; then     # verified: image inspect
   echo "pulling $IMG ..."
-  container image pull "$IMG" || { echo "FATAL: cannot pull $IMG (needs registry egress at setup time only)" >&2; exit 2; }
+  # --platform pin (verified live 2026-12-02 against 'container image pull --help':
+  # "--platform <platform>  Limit the pull to the specified platform
+  # (format: os/arch[/variant])"). Without it 1.7.1 pulls EVERY variant of a
+  # multi-arch image (first run fetched riscv64/s390x/... too, content store
+  # 223 MB for one small image) — breaks the bounded-cost criterion for no
+  # reason.
+  container image pull --platform linux/arm64 "$IMG" || { echo "FATAL: cannot pull $IMG (needs registry egress at setup time only)" >&2; exit 2; }
 fi
 
 # internal network, recreated clean                                # verified: --internal
