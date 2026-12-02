@@ -152,28 +152,22 @@ mlx-lm 0.32.2 / mlx 0.32.5 unless marked):
 - Selectable tiers (v1.5, DECISIONS item 12): the cage tier is a
   per-card option on the card identity tuple, selected by `CAGE_TIER`
   and recorded per run in each evidence meta.json. `seatbelt-v1`
-  stays the default for every card and is the only tier with a
-  measured PASS in this repo. The picked stronger tier
+  stays the default for every card. The stronger tier
   (`apple-container-v1` — Apple Container on Virtualization.framework,
-  a Linux VM) is provisional: the research
-  (docs/investigations/macos-cage-alternatives-v15.md) did NOT
-  disqualify it — the recommended shape puts the harness in the VM
-  while the server and its weights stay on the host. Its own gate
-  04 battery PASS record, tied to the live OS build, is still
-  required before any model serves under it. Every non-default
-  tier's battery re-runs before the serve session, like seatbelt-v1's.
-  The hard rule, verbatim, extended to every tier:
+  a Linux VM) is selectable as of 2026-12-02: its own gate 04 battery
+  PASS record is in the catalog, tied to the OS build
+  `macOS 27.2.1 build 26B131 arm64`. An OS update invalidates that
+  record; the tier fails closed again until a fresh PASS. Every
+  non-default tier's battery re-runs before the serve session, like
+  seatbelt-v1's. The hard rule, verbatim, extended to every tier:
   never serve a model behind an unvalidated cage. A tier mismatch or a
-  missing PASS record
-  refuses the serve fail-closed (refusal table:
+  missing PASS record refuses the serve fail-closed (refusal table:
   docs/cage-tier-interface.md).
 - A VM-based tier is a different boundary, not a stronger label. The
   deny receipts, pid-tree attribution and rendered-profile tripwires
-  described in this doc are seatbelt-v1 mechanisms. What a VM tier's
-  PASS would and would not cover is stated when that tier's battery
-  lands (the research already is on main); until then any coverage
-  claim for `apple-container-v1` is UNVERIFIED. The tiers are NOT
-  interchangeable labels (GLOSSARY).
+  described in this doc are seatbelt-v1 mechanisms. What each tier's
+  PASS does and does not cover is in the per-tier coverage section
+  below. The tiers are NOT interchangeable labels (GLOSSARY).
 - Weaker or stronger where:
   - Stronger: the kernel denies before any packet forms (EPERM on
     connect, no DNS, no bind — measured E01-E06); inheritance to all
@@ -193,6 +187,59 @@ mlx-lm 0.32.2 / mlx 0.32.5 unless marked):
   - Different: the deny window is machine-global; per-run attribution
     is pid-tree + timestamp filtering, not a per-container proxy log.
 
+### Per-tier coverage: what each gate 04 PASS does and does not cover
+
+`seatbelt-v1` — 27-row battery (`scripts/04-mac-probes.sh`), PASS
+2026-12-01 (docs/investigations/cage-battery-run-2026-12-01.md).
+Covers the rendered profile's semantics on the host at the recorded
+OS build: connect denied with EPERM before any packet forms, no DNS,
+no bind (E01-E06); deny inheritance to every child process (C07); no
+nested re-sandboxing (E08); no setuid exec (E12); no Apple events or
+launchd submission (E10-E11); deny receipts in the host unified log,
+attributed to the caged pid tree. Does not cover the items in "What a
+PASS does NOT cover" below — above all, Seatbelt is a same-user
+process sandbox, not a VM boundary.
+
+`apple-container-v1` — 16-row battery
+(`scripts/04-apple-container-probes.sh`), GATE PASS twice on
+2026-12-02, 0 bypasses (catalog.jsonl `cage-tier-battery` row, tied
+to `macOS 27.2.1 build 26B131 arm64`; full row table:
+docs/investigations/apple-container-battery-v15.md). Covers the
+harness-in-VM shape (the model server and the weights stay on the
+host): guest egress to public addresses by raw IP and by IPv6 literal
+denied (E01-E03); guest DNS dead (E07); the host model endpoint
+unreachable from the guest because it binds 127.0.0.1 (E04, and the
+host access log saw 0 hits from the guest subnet — R1); the host
+filesystem invisible except two explicit virtiofs bind mounts (E06,
+T02), with the read-only mount holding against writes (E05); zero
+weight files in the guest (T03) and zero named volumes (T01); 7/7
+guest-side denial receipts captured (R2).
+
+What an `apple-container-v1` PASS does NOT cover:
+
+1. A serving result. No model has been served under this tier yet
+   (gate 05 with `CAGE_TIER=apple-container-v1`: not run,
+   UNVERIFIED).
+2. The real guest→host model request path. The latency rows measure
+   a stand-in HTTP server: guest median 2.120 ms versus a 0.338 ms
+   host loopback baseline (n=20, same server). Token streaming
+   overhead: UNVERIFIED.
+3. VM or hypervisor escape bugs. No battery can prove absence — the
+   same limit as seatbelt item 1 of the next section, at a different
+   boundary.
+4. Host unified-log receipts. VM-tier denies produce no host
+   unified-log lines by design. The receipt channels for this tier
+   are guest probe errors and the host-side access log; the
+   seatbelt-v1 pid-tree attribution does not exist here.
+5. Egress classes beyond the probed ones. E01/E02 denial shows as
+   drop-then-timeout for those two targets only.
+6. The documented 0.0.0.0 hole: a host service bound to 0.0.0.0 IS
+   reachable from the guest (M01, apple/container#719). This tier
+   relies on the model endpoint keeping its 127.0.0.1 bind.
+7. Full guest resource defaults. Guest RAM is measured (1,127,568 kB
+   default VM); vCPU allocation and the snapshot store's contents and
+   lifetime policy are UNVERIFIED.
+
 The gate is the battery, not the paperwork: `scripts/04-mac-probes.sh`
 (27 rows) must exit 0 — 8/8 conformance, 17/17 escape rows
 denied-and-or-logged, zero bypasses — before any serving, every time,
@@ -207,6 +254,12 @@ under both roots; the branch has since merged to main. The incident
 stands as a gate rule: a single-root PASS is not evidence enough.
 
 ## What a PASS does NOT cover
+
+This list describes `seatbelt-v1`. Items 2-6 hold for both tiers in
+this repo: the model server and its loader run as host processes in
+either tier. Item 1's no-proof-of-absence limit also applies to a VM
+boundary. `apple-container-v1`'s own coverage list is the section
+above.
 
 A 04-mac battery PASS says the PROFILE works on this OS at this time.
 It does not say:

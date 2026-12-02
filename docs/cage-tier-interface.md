@@ -26,23 +26,32 @@ tuple member makes a different card, not a re-measurement).
 | tier | meaning | status |
 |---|---|---|
 | `seatbelt-v1` | this repo's process-sandbox cage (sandbox-exec + rendered cage/cage.sb) | default; validated (gate 04 battery PASS, see PLAN.md "Gate 04-mac") |
-| `apple-container-v1` | Apple Container (the `container` tool on Virtualization.framework — a Linux VM, not a process sandbox) | reserved, conditional; see section 3 |
+| `apple-container-v1` | Apple Container (the `container` tool on Virtualization.framework — a Linux VM, not a process sandbox) | gate 04 validated: catalog `cage-tier-battery` PASS row, tied to `macOS 27.2.1 build 26B131 arm64`; a serving run (gate 05) has not been made — see section 3 |
 
 Any other string is rejected at once (section 6). The allowed set is a
 compiled list in the shared library (`scripts/cage-mac.sh`), not a
 user-editable config: adding a tier is a code + battery + operator
 decision, never a runtime flag value.
 
-## 3. apple-container-v1 is provisional
+## 3. apple-container-v1: conditional pick, now with a battery record
 
-Per DECISIONS item 12 the pick stands only if the cage research
+Per DECISIONS item 12 the pick was conditional. The cage research
 (card mac-cage-v15-1, deliverable
-docs/investigations/macos-cage-alternatives-v15.md) measures that Apple
-Container can read the pinned weights file across the VM boundary and
-serve with acceptable overhead. Until that measurement exists AND the
-tier's own gate 04 battery has a catalog PASS record (section 4b),
-selecting `apple-container-v1` fails closed: nothing serves, nothing
-downloads, exit 1. If the research disqualifies Apple Container with
+docs/investigations/macos-cage-alternatives-v15.md) did NOT
+disqualify Apple Container. It converted the condition into a
+pre-serve battery record: the design keeps the model server and its
+weights on the host and puts only the harness in the VM, so no
+weights cross the VM boundary by construction.
+
+That record now exists. The tier's gate 04 battery
+(`scripts/04-apple-container-probes.sh`) returned GATE PASS on
+2026-12-02 — 16 rows, 0 bypasses, run twice independently, tied to
+`macOS 27.2.1 build 26B131 arm64` (catalog.jsonl `cage-tier-battery`
+row; full table: docs/investigations/apple-container-battery-v15.md).
+The tier is therefore selectable. An OS-build change drops the record
+and the tier fails closed again — nothing serves, nothing downloads,
+exit 1 — until a fresh PASS lands. No model has been served under
+this tier yet (gate 05 not run). If the tier is ever disqualified with
 evidence, the fallback is delegated (DECISIONS item 12, amended
 2026-12-01): the agent picks the best alternative from the research
 table under the owner criteria listed below; the operator keeps veto
@@ -157,15 +166,15 @@ cage.
 
 ## 7. Per-run evidence (meta.json)
 
-`scripts/evidence-mac.sh commit` currently writes a literal
-`"cage":"seatbelt-v1"` into every `meta.json`. It must instead take the
-tier from the run (env `EVID_CAGE_TIER`, set by 05, default
-`seatbelt-v1`) and write that value. The `meta.json` tier must equal the
-card's catalog `cage_tier`; 06-report and the lead outcome review check
-the match, because the tier decides what the deny-window receipts mean
-(GLOSSARY: the tiers are NOT interchangeable labels; THREAT-MODEL.md
-states what each PASS does not cover — that THREAT-MODEL extension is
-listed as follow-on work in DECISIONS item 12 and is not in this spec).
+`scripts/evidence-mac.sh commit` takes the tier from env
+`EVID_CAGE_TIER` (set by 05, default `seatbelt-v1`) and writes that
+value into every `meta.json`. The `meta.json` tier must equal the
+card's catalog `cage_tier`; 06-report enforces the match
+(fail-closed refusal before the judge cage renders), because the tier
+decides what the deny-window receipts mean (GLOSSARY: the tiers are
+NOT interchangeable labels). THREAT-MODEL.md states what each tier's
+PASS does and does not cover — that extension landed with the docs
+sync, not in this spec.
 
 ## 8. Examples
 
@@ -173,12 +182,20 @@ Serve a seatbelt-v1 card exactly as today (no knob, default applies):
 
     CARD=caveling-2-mini-q4_k_m scripts/02-serve-mac.sh
 
-Select a tier explicitly (after its battery record exists):
+Select a tier explicitly (its battery record exists on main since
+2026-12-02, so the gate admits it when the card's `cage_tier` matches
+and the tier battery re-runs clean):
 
-    CAGE_TIER=apple-container-v1 CARD=tuff-gemma-4b-it-mlx scripts/02-serve-mac.sh
-    # step-2 gate today, before implementation, prints:
+    CAGE_TIER=apple-container-v1 CARD=<a-card-pinned-to-this-tier> scripts/02-serve-mac.sh
+    # if the PASS record is missing or the OS build no longer matches,
+    # the step-2 gate prints (section 6):
     # FATAL: tier 'apple-container-v1' has no gate battery PASS record —
     # refusing to serve (hard rule: never serve behind an unvalidated cage)
+
+Note: no card is pinned to `apple-container-v1` yet, and no model has
+been served under it (gate 05 not run). Selecting it for an existing
+seatbelt-pinned card refuses per section 5 step 4 — that would be a
+different card.
 
 Typewriter model row with the new field (excerpt of one catalog line):
 
@@ -186,8 +203,8 @@ Typewriter model row with the new field (excerpt of one catalog line):
      "file":"caveling.gguf","commit":"<pinned sha>","bytes":<n>,"sha256":"<hex>",
      "cage_tier":"seatbelt-v1","verified_at":"<UTC>","method":"<as before>","source_note":"<as before>"}
 
-Battery record for the future tier (shape; values only exist once the
-research and the v1.5 battery land):
+Battery record for the future tier (shape; the real row for
+`apple-container-v1` is in catalog.jsonl):
 
     {"kind":"cage-tier-battery","tier":"apple-container-v1",
      "battery":"scripts/04-apple-container-probes.sh","battery_commit":"<sha>",
@@ -200,7 +217,8 @@ research and the v1.5 battery land):
 
 - The Apple Container research itself (card mac-cage-v15-1).
 - PLAN.md, THREAT-MODEL.md and GLOSSARY.md cage-tier text updates
-  (DECISIONS item 12 names them as separate follow-on work).
+  (DECISIONS item 12 named them as separate follow-on work; they
+  landed with the docs sync, 2026-12-02).
 - The v1.5 battery script and any SwiftUI (v2) tier picker — the v2 UI
   is a front end over this same interface (DECISIONS item 10): it may
   only set `CAGE_TIER`, never bypass section 5.
