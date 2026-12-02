@@ -221,12 +221,11 @@ axis 2 mixed/FOLLOWED or a security finding), `10-batch*-report.sh`.
 
 ## The MLX half (status, gap, and the decision tree)
 
-- Scope change relayed mid-board (2026-12-01, DECISIONS item 11;
-  provenance pending operator confirmation): Caveling-2-Mini is NOT
+- Scope change (operator directive, confirmed 2026-12-02 in the
+  orchestrator session; first relayed mid-board 2026-12-01, DECISIONS
+  item 11): Caveling-2-Mini is NOT
   converted to MLX. First-run coverage = the GGUF twins (mac-run-1).
-  Board cards mac-mlx-1 and mac-run-2 archived. If the operator denies
-  the relay, this item is deleted and the two cards restored; the rest
-  of this plan does not change.
+  Board cards mac-mlx-1 and mac-run-2 archived.
 - Known gap (measured, 2026-12-01): mlx-lm 0.32.2 — the latest release
   on PyPI today — has no `inkling2_loop` model module, so its convert
   cannot handle the source architecture. Moot for v1 runs; recorded so
@@ -298,8 +297,7 @@ views of the same decisions.
 - 2026-12-01 (10): v2 adds a native SwiftUI front end over the SAME
   gates and catalog; no second measurement path, no gate bypass; v1
   stays CLI-only.
-- 2026-12-01 (11, relayed mid-board; provenance pending operator
-  confirmation): do NOT convert Caveling-2-Mini to MLX; v1 runs = GGUF
+- 2026-12-01 (11; operator-confirmed 2026-12-02): do NOT convert Caveling-2-Mini to MLX; v1 runs = GGUF
   twins only; gate 1c kept for future native-MLX cards; blocker stated
   as a known gap, not an open item.
 - 2026-12-01 (12, fallback amended same day): v1.5 stronger cage tier

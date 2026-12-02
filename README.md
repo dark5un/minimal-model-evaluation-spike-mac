@@ -25,7 +25,7 @@ branch `cage/seatbelt-battery`, merged to main 2026-12-01). First card
 runs are committed: `caveling-2-mini-q4_k_m` task01 + task02 (native
 interface) under `results/`, with the mac-vs-Linux twin note. Per
 DECISIONS item 11
-(relayed mid-board; provenance pending operator confirmation), v1 runs
+(operator-confirmed 2026-12-02), v1 runs
 the GGUF twins only; the MLX gate (1c) ships to guard future
 native-MLX cards.
 
